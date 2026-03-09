@@ -1,0 +1,2660 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Procédés de traduction — The Lost Generations | AMC Terminale</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  /* Palette générale */
+  --bg: #f2f4f8;
+  --paper: #ffffff;
+  --ink: #1a1d2e;
+  --ink-soft: #4a4f6a;
+  --border: rgba(26,29,46,0.1);
+  --neutral-bg: #f2f4f8;
+
+  /* Header / UI chrome */
+  --chrome: #1a1d2e;
+  --chrome-light: #2d3250;
+  --accent: #5b6af0;
+  --accent-light: #e8eaff;
+
+  /* Feedback */
+  --correct: #1a8a4a;
+  --correct-bg: #e6f7ed;
+  --wrong: #c0392b;
+  --wrong-bg: #fdecea;
+
+  /* Couleurs par procédé */
+  --c-emprunt:      #e84393;
+  --c-emprunt-bg:   #fde8f3;
+  --c-calque:       #9b59b6;
+  --c-calque-bg:    #f3e8fb;
+  --c-transposition:#2980e8;
+  --c-transposition-bg: #e8f2fd;
+  --c-modulation:   #e8780a;
+  --c-modulation-bg:#fff0e0;
+  --c-equivalence:  #16a085;
+  --c-equivalence-bg:#e0f5f1;
+  --c-adaptation:   #27ae60;
+  --c-adaptation-bg:#e4f7ec;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Lora', serif;
+  min-height: 100vh;
+  font-size: 16px;
+}
+
+/* ─── HEADER ──────────────────────────────────────── */
+header {
+  background: var(--chrome);
+  padding: 1.4rem 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-left .kicker {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.header-left h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.15;
+}
+
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.4rem;
+}
+
+.pill {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+.pill-level { background: var(--accent); color: white; }
+.pill-theme { background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.7); border: 1px solid rgba(255,255,255,0.15); }
+
+/* ─── PROGRESS BAR ─────────────────────────────────── */
+.progress-wrap {
+  background: var(--chrome-light);
+  padding: 0.6rem 2.5rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.progress-track { flex:1; height:5px; background:rgba(255,255,255,0.15); border-radius:10px; }
+.progress-fill { height:100%; background: linear-gradient(90deg, var(--accent), #a78bfa); width:0%; transition:width 0.5s ease; border-radius:10px; }
+.progress-txt { font-family:'DM Mono',monospace; font-size:0.6rem; color:rgba(255,255,255,0.6); white-space:nowrap; }
+
+/* ─── TABS ──────────────────────────────────────────── */
+.tabs {
+  background: var(--chrome-light);
+  display: flex;
+  padding: 0 2.5rem;
+  gap: 0.2rem;
+}
+
+.tab {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  background: none;
+  border: none;
+  padding: 0.75rem 1.1rem;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+.tab:hover { color: rgba(255,255,255,0.8); }
+.tab.active { color: #fff; border-bottom-color: var(--accent); }
+
+/* ─── MAIN ──────────────────────────────────────────── */
+.main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 2rem 2rem 4rem;
+}
+
+.panel { display: none; }
+.panel.active { display: block; }
+
+/* ─── PANEL 1 : ARTICLE COMPLET ─────────────────────── */
+.article-wrap {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 2.5rem 3rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 24px rgba(26,29,46,0.08);
+}
+
+.art-tag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border-left: 3px solid var(--accent);
+  padding-left: 0.6rem;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.art-headline {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+  margin-bottom: 0.5rem;
+}
+
+.art-deck {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.15rem;
+  color: var(--c-modulation);
+  line-height: 1.55;
+  margin-bottom: 1.2rem;
+  border-left: 2px solid #fde0c0;
+  padding-left: 1rem;
+}
+
+.art-byline {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding-bottom: 1.2rem;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.8rem;
+}
+
+.art-body p {
+  font-size: 1rem;
+  line-height: 1.9;
+  margin-bottom: 1.3rem;
+  color: var(--ink);
+  font-weight: 400;
+}
+
+.art-body p:first-of-type::first-letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3.8rem;
+  font-weight: 700;
+  float: left;
+  line-height: 0.75;
+  margin-right: 0.1em;
+  margin-top: 0.1em;
+  color: var(--accent);
+}
+
+.section-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.3rem;
+}
+
+.pull-quote {
+  border-left: 4px solid var(--accent);
+  padding: 0.8rem 1.4rem;
+  margin: 1.5rem 0;
+  background: var(--accent-light);
+  border-radius: 0 8px 8px 0;
+}
+
+.pull-quote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem !important;
+  line-height: 1.5 !important;
+  color: var(--chrome) !important;
+  margin: 0 !important;
+}
+
+.highlight-para {
+  background: linear-gradient(to right, rgba(91,106,240,0.07), rgba(91,106,240,0.02));
+  border-left: 4px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  padding: 1.2rem 1.5rem;
+  margin: 0.5rem 0;
+  position: relative;
+}
+
+.highlight-para::before {
+  content: '→ Paragraphe étudié';
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  position: absolute;
+  top: -0.7rem;
+  left: 1.5rem;
+  background: var(--paper);
+  padding: 0 0.4rem;
+}
+
+.highlight-para p { margin-bottom: 0 !important; }
+
+.infobox {
+  background: var(--chrome);
+  color: rgba(255,255,255,0.85);
+  padding: 1.2rem 1.5rem;
+  border-radius: 10px;
+  margin: 1.5rem 0;
+}
+.infobox-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.7rem;
+}
+.infobox ul { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:0.4rem; }
+.infobox ul li { font-size:0.85rem; padding-left:1rem; position:relative; line-height:1.4; }
+.infobox ul li::before { content:'▸'; position:absolute; left:0; color: #a78bfa; }
+
+/* ─── PANEL 2 : EXERCICES ───────────────────────────── */
+.exo-intro {
+  background: var(--chrome);
+  color: rgba(255,255,255,0.85);
+  padding: 1.2rem 1.5rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  line-height: 1.65;
+  font-size: 0.95rem;
+}
+.exo-intro strong { color: #a78bfa; }
+
+/* Paragraphe source (sticky reference) */
+.source-block {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--accent);
+  padding: 1.4rem 1.6rem;
+  border-radius: 0 12px 12px 0;
+  margin-bottom: 2.5rem;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  box-shadow: 0 6px 24px rgba(26,29,46,0.1);
+}
+
+.source-block .label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.source-block p {
+  font-size: 0.97rem;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
+/* Mots annotés par procédé */
+.ann { border-bottom: 2px solid; padding-bottom: 1px; cursor: default; border-radius: 1px; }
+.ann[data-p="transposition"]  { border-color: var(--c-transposition); background: rgba(41,128,232,0.07); }
+.ann[data-p="modulation"]     { border-color: var(--c-modulation);    background: rgba(232,120,10,0.07); }
+.ann[data-p="equivalence"]    { border-color: var(--c-equivalence);   background: rgba(22,160,133,0.07); }
+.ann[data-p="etoffement"]     { border-color: var(--c-calque);        background: rgba(155,89,182,0.07); }
+.ann[data-p="emprunt"]        { border-color: var(--c-emprunt);       background: rgba(232,67,147,0.07); }
+.ann[data-p="adaptation"]     { border-color: var(--c-adaptation);    background: rgba(39,174,96,0.07); }
+
+/* Légende */
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 0.8rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--border);
+}
+
+.legend-item {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-weight: 500;
+}
+
+.leg-dot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── EXERCICE CARD ─────────────────────────────────── */
+.exo-section-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin: 2.5rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.exo-section-title::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.exo-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  transition: box-shadow 0.2s;
+}
+.exo-card:hover { box-shadow: 0 4px 20px rgba(26,29,46,0.08); }
+
+.exo-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  gap: 1rem;
+}
+
+.exo-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.12em;
+  background: var(--bg);
+  padding: 0.2rem 0.6rem;
+  border-radius: 20px;
+}
+
+.procede-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  flex-shrink: 0;
+  font-weight: 600;
+}
+
+.exo-consigne {
+  font-size: 0.88rem;
+  color: var(--ink);
+  margin-bottom: 1rem;
+  line-height: 1.55;
+}
+
+.en-extract {
+  background: var(--bg);
+  border-left: 3px solid var(--accent);
+  padding: 0.75rem 1rem;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  margin-bottom: 1rem;
+  border-radius: 0 8px 8px 0;
+  color: var(--ink);
+}
+
+/* ── TYPE A : QCM ── */
+.qcm-options { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.qcm-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--bg);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  text-align: left;
+  width: 100%;
+  color: var(--ink);
+  overflow: visible;
+}
+
+.qcm-option:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-light); }
+.qcm-option.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); }
+.qcm-option.wrong   { border-color: var(--wrong);   background: var(--wrong-bg);   color: var(--wrong); }
+.qcm-option[disabled] { cursor: default; }
+
+.opt-letter {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  font-weight: 600;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+
+.qcm-option.correct .opt-letter { border-color: var(--correct); color: var(--correct); }
+.qcm-option.wrong   .opt-letter { border-color: var(--wrong);   color: var(--wrong); }
+
+/* ── TYPE B : LACUNES ── */
+.lacune-text {
+  font-size: 0.97rem;
+  line-height: 2.6;
+  padding: 1rem;
+  background: var(--bg);
+  border-radius: 8px;
+  margin-bottom: 0.8rem;
+  border: 1px solid var(--border);
+}
+
+input.fill-input {
+  font-family: 'Lora', serif;
+  font-size: 0.95rem;
+  border: none;
+  border-bottom: 2.5px solid var(--accent);
+  background: transparent;
+  padding: 0 0.4em;
+  min-width: 110px;
+  text-align: center;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s;
+}
+input.fill-input:focus { border-color: var(--c-transposition); }
+input.fill-input.correct-fill { border-color: var(--correct); color: var(--correct); }
+input.fill-input.wrong-fill   { border-color: var(--wrong);   color: var(--wrong); }
+
+/* ── TYPE C : CHOIX MULTIPLE ── */
+.choice-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.7rem;
+  margin-bottom: 0.8rem;
+}
+
+.choice-card {
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  cursor: pointer;
+  background: var(--bg);
+  transition: all 0.15s;
+  text-align: left;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.choice-card:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-light); }
+.choice-card.correct { border-color: var(--correct); background: var(--correct-bg); }
+.choice-card.wrong   { border-color: var(--wrong);   background: var(--wrong-bg); }
+.choice-card .choice-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  color: var(--ink-soft);
+}
+.choice-card .choice-text { font-style: italic; color: var(--ink); }
+.choice-card.correct .choice-label { color: var(--correct); }
+.choice-card.wrong   .choice-label { color: var(--wrong); }
+
+/* ── TYPE D : TRADUCTION LIBRE ── */
+textarea.libre-input {
+  width: 100%;
+  min-height: 90px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-family: 'Lora', serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  resize: vertical;
+  background: var(--bg);
+  color: var(--ink);
+  transition: border-color 0.2s;
+  margin-bottom: 0.8rem;
+}
+textarea.libre-input:focus { outline: none; border-color: var(--accent); }
+
+/* ── FEEDBACK ── */
+.exo-feedback {
+  display: none;
+  margin-top: 0.8rem;
+  padding: 0.9rem 1rem;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  line-height: 1.65;
+}
+
+.exo-feedback.correct-fb { background: var(--correct-bg); border-left: 3px solid var(--correct); color: #145a32; }
+.exo-feedback.wrong-fb   { background: var(--wrong-bg);   border-left: 3px solid var(--wrong);   color: #922b21; }
+.exo-feedback.info-fb    { background: var(--accent-light); border-left: 3px solid var(--accent); color: var(--chrome); }
+
+.fb-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  display: block;
+  opacity: 0.7;
+}
+
+.ref-translation {
+  background: rgba(91,106,240,0.08);
+  border-left: 3px solid var(--accent);
+  padding: 0.6rem 0.9rem;
+  margin-top: 0.6rem;
+  border-radius: 0 6px 6px 0;
+  font-style: italic;
+  color: var(--chrome);
+  font-size: 0.9rem;
+}
+
+/* ── BOUTONS ── */
+.btn {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.55rem 1.2rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+  transition: all 0.15s;
+  font-weight: 600;
+}
+.btn-main    { background: var(--accent); color: white; }
+.btn-main:hover { background: #4758d8; transform: translateY(-1px); }
+.btn-outline { background: transparent; border: 1.5px solid var(--accent); color: var(--accent); }
+.btn-outline:hover { background: var(--accent-light); }
+.btn-ghost   { background: var(--bg); border: 1.5px solid var(--border); color: var(--ink-soft); }
+.btn-ghost:hover { border-color: var(--ink-soft); }
+
+.btn-row { display: flex; gap: 0.6rem; flex-wrap: wrap; margin-top: 0.8rem; }
+
+/* ─── PANEL 3 : CORRECTION ──────────────────────────── */
+.correction-intro {
+  background: var(--chrome);
+  color: rgba(255,255,255,0.85);
+  padding: 1.3rem 1.6rem;
+  border-radius: 10px;
+  margin-bottom: 2rem;
+  font-size: 0.93rem;
+  line-height: 1.65;
+}
+.correction-intro strong { color: #a78bfa; }
+
+.full-translation {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 12px rgba(26,29,46,0.06);
+}
+
+.full-translation p {
+  font-size: 1rem;
+  line-height: 1.95;
+  margin-bottom: 1.2rem;
+  color: var(--ink);
+}
+
+.annotation-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+
+.annotation-table th {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  text-align: left;
+  padding: 0.6rem 0.8rem;
+  border-bottom: 2px solid var(--accent);
+  background: var(--paper);
+}
+
+.annotation-table td {
+  padding: 0.75rem 0.8rem;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+  line-height: 1.55;
+}
+
+.annotation-table tr:nth-child(even) td { background: var(--bg); }
+.annotation-table td:first-child  { font-style: italic; color: var(--c-modulation); }
+.annotation-table td:nth-child(2) { font-family: 'DM Mono', monospace; font-size: 0.7rem; font-weight: 600; }
+.annotation-table td:nth-child(3) { font-style: italic; color: var(--ink-soft); }
+.annotation-table td:last-child   { color: var(--ink); font-size: 0.85rem; }
+
+/* ─── PANEL 4 : BILAN ───────────────────────────────── */
+.score-wrap { text-align: center; padding: 3rem 1rem 2rem; }
+
+.score-ring {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  background: var(--chrome);
+  border: 5px solid var(--accent);
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 0 0 8px var(--accent-light);
+}
+
+.score-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: #a78bfa;
+  line-height: 1;
+}
+
+.score-sub-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.1em;
+  color: rgba(255,255,255,0.6);
+}
+
+.score-msg { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--ink); margin-bottom:0.5rem; }
+.score-sub { font-size:0.9rem; color:var(--ink-soft); margin-bottom:2rem; }
+
+.procede-recap {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.recap-card {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  padding: 1.1rem 1.2rem;
+  border-radius: 10px;
+  border-top: 4px solid;
+  box-shadow: 0 2px 8px rgba(26,29,46,0.05);
+}
+
+.recap-card .r-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+
+.recap-card .r-def { font-size:0.85rem; line-height:1.55; color:var(--ink); margin-bottom:0.5rem; }
+.recap-card .r-ex  { font-size:0.8rem; font-style:italic; color:var(--ink-soft); border-top:1px solid var(--border); padding-top:0.4rem; }
+
+/* ─── MINI-COURS ─────────────────────────────────────── */
+.procedes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.pc-card {
+  border: 1.5px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.15s;
+  background: var(--paper);
+}
+
+.pc-card:hover { box-shadow: 0 6px 20px rgba(26,29,46,0.1); transform: translateY(-2px); }
+
+.pc-head {
+  padding: 1rem 1.1rem 0.8rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.pc-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: white;
+  flex-shrink: 0;
+}
+
+.pc-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.pc-tagline { font-size: 0.83rem; color: var(--ink-soft); line-height: 1.4; }
+
+.pc-toggle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.9rem;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-soft);
+  width: 100%;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+.pc-toggle:hover { background: var(--accent-light); color: var(--accent); }
+
+.pc-body { display: none; padding: 1rem 1.1rem; border-top: 1px solid var(--border); background: white; }
+.pc-body.open { display: block; }
+
+.pc-def { font-size: 0.88rem; line-height: 1.65; margin-bottom: 0.8rem; color: var(--ink); }
+
+.pc-example {
+  border-radius: 8px;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.pc-example .ex-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 0.35rem;
+  display: block;
+  font-weight: 600;
+}
+
+.pc-example .ex-en   { font-style: italic; margin-bottom: 0.2rem; }
+.pc-example .ex-arrow { font-family: 'DM Mono', monospace; font-size: 0.8rem; margin: 0.1rem 0; }
+.pc-example .ex-fr   { font-style: italic; margin-top: 0.2rem; font-weight: 500; }
+.pc-example .ex-note { font-size: 0.78rem; margin-top: 0.5rem; border-top: 1px solid rgba(0,0,0,0.08); padding-top: 0.4rem; opacity: 0.8; }
+
+/* ─── CAPSULE NOTES ─────────────────────────────────── */
+.capsule-notes {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  background: linear-gradient(135deg, #fffbe6, #fff7d6);
+  border: 2px solid #f5c842;
+  border-radius: 12px;
+  padding: 1.1rem 1.4rem;
+  margin-bottom: 1.8rem;
+}
+.capsule-notes-icon { font-size: 1.6rem; flex-shrink: 0; line-height: 1; }
+.capsule-notes-text { font-size: 0.92rem; line-height: 1.65; color: var(--ink); }
+.capsule-notes-text strong { color: #8a6200; }
+.capsule-notes-text em { font-style: italic; }
+
+/* ─── INFO TOOLTIP ──────────────────────────────────── */
+.info-tip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  font-style: normal;
+  width: 1.2em;
+  height: 1.2em;
+  background: var(--accent);
+  color: white;
+  border-radius: 50%;
+  cursor: help;
+  vertical-align: middle;
+  margin: 0 0.15em;
+  flex-shrink: 0;
+  line-height: 1;
+  text-decoration: none;
+}
+/* Tooltip global — positionné par JS, jamais à l'intérieur du bouton */
+#global-tooltip {
+  position: fixed;
+  z-index: 9999;
+  background: var(--chrome);
+  color: rgba(255,255,255,0.92);
+  font-family: 'Lora', serif;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  padding: 0.6rem 0.9rem;
+  border-radius: 8px;
+  width: 260px;
+  white-space: normal;
+  pointer-events: none;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+
+/* ─── FULL TRANSLATE EXO ────────────────────────────── */
+.full-translate-exo {
+  background: var(--paper);
+  border: 2px solid var(--accent);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 2.5rem 0 1rem;
+  box-shadow: 0 4px 20px rgba(91,106,240,0.12);
+}
+.full-translate-header {
+  background: var(--accent);
+  padding: 0.85rem 1.5rem;
+}
+.full-translate-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: white;
+  font-weight: 600;
+}
+.full-translate-body { padding: 1.5rem; }
+.full-translate-consigne {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
+.full-translate-source {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 1rem 1.2rem;
+  margin-bottom: 1.2rem;
+  border-left: 4px solid var(--accent);
+}
+.full-translate-src-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.6rem;
+}
+.full-translate-source p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: var(--ink);
+  margin-bottom: 0.7rem;
+}
+.full-translate-source p:last-child { margin-bottom: 0; }
+textarea.full-translate-input {
+  width: 100%;
+  min-height: 140px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.9rem;
+  font-family: 'Lora', serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  resize: vertical;
+  background: white;
+  color: var(--ink);
+  transition: border-color 0.2s;
+  margin-bottom: 0.8rem;
+  display: block;
+}
+textarea.full-translate-input:focus { outline: none; border-color: var(--accent); }
+
+/* ─── SENTENCE CARDS ─────────────────────────────────── */
+.sent-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 1.1rem;
+  background: var(--paper);
+  transition: box-shadow 0.2s;
+}
+.sent-card:hover { box-shadow: 0 3px 14px rgba(26,29,46,0.07); }
+
+.sent-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 0.4rem;
+}
+
+.sent-en {
+  font-size: 0.97rem;
+  line-height: 1.75;
+  color: var(--ink);
+  padding: 1rem 1.2rem 0.8rem;
+  border-left: 4px solid var(--accent);
+  background: var(--bg);
+}
+
+.sent-input-wrap { padding: 0.8rem 1.2rem; }
+
+textarea.sent-input {
+  width: 100%;
+  min-height: 70px;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  padding: 0.7rem 0.9rem;
+  font-family: 'Lora', serif;
+  font-size: 0.93rem;
+  line-height: 1.65;
+  resize: vertical;
+  background: white;
+  color: var(--ink);
+  transition: border-color 0.2s;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+textarea.sent-input:focus { outline: none; border-color: var(--accent); }
+
+.sent-actions { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+.sent-correction {
+  display: none;
+  padding: 0.9rem 1.2rem;
+  border-top: 1px solid var(--border);
+  background: #f8f9ff;
+}
+
+.sent-correction.visible { display: block; }
+
+.sent-corr-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.4rem;
+  display: block;
+}
+
+.sent-corr-text {
+  font-size: 0.93rem;
+  line-height: 1.7;
+  color: var(--ink);
+  font-style: italic;
+  margin-bottom: 0.8rem;
+}
+
+.sent-note {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+  line-height: 1.55;
+  padding: 0.5rem 0.8rem;
+  background: var(--accent-light);
+  border-radius: 6px;
+  margin-bottom: 0.7rem;
+}
+
+.sent-note strong { color: var(--accent); }
+
+.sent-validate {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-valid {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.45rem 1rem;
+  border: none;
+  cursor: pointer;
+  border-radius: 20px;
+  font-weight: 600;
+  transition: all 0.15s;
+}
+.btn-valid-yes { background: var(--correct-bg); color: var(--correct); border: 1.5px solid var(--correct); }
+.btn-valid-yes:hover { background: var(--correct); color: white; }
+.btn-valid-no  { background: var(--wrong-bg);  color: var(--wrong);  border: 1.5px solid var(--wrong); }
+.btn-valid-no:hover  { background: var(--wrong);  color: white; }
+
+.sent-card.validated-yes { border-color: var(--correct); }
+.sent-card.validated-no  { border-color: var(--wrong); }
+
+.sent-status {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  display: none;
+  align-items: center;
+  gap: 0.3rem;
+}
+.sent-status.yes { display: inline-flex; background: var(--correct-bg); color: var(--correct); }
+.sent-status.no  { display: inline-flex; background: var(--wrong-bg);  color: var(--wrong); }
+
+.sent-summary {
+  background: var(--chrome);
+  color: white;
+  border-radius: 10px;
+  padding: 1.2rem 1.5rem;
+  margin-top: 1.5rem;
+  display: none;
+  flex-direction: column;
+  gap: 0.2rem;
+  flex-wrap: wrap;
+}
+.sent-summary.visible { display: flex; }
+.sent-summary-msg { font-size: 0.95rem; line-height: 1.5; }
+.sent-summary-msg strong { color: #a78bfa; }
+
+@media (max-width: 680px) {
+  header { flex-direction: column; align-items: flex-start; }
+  .art-headline { font-size: 1.4rem; }
+  .choice-grid { grid-template-columns: 1fr; }
+  .source-block { position: static; }
+  .article-wrap { padding: 1.5rem; }
+  .tabs { flex-wrap: wrap; }
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Lora', serif;
+  min-height: 100vh;
+  font-size: 16px;
+/* ─── MINI-COURS ─────────────────────────────────────── */
+.procedes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.pc-card {
+  border: 1.5px solid var(--border);
+  border-radius: 2px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: box-shadow 0.2s, transform 0.15s;
+  background: var(--paper);
+}
+
+.pc-card:hover { box-shadow: 0 4px 18px rgba(0,0,0,0.1); transform: translateY(-2px); }
+
+.pc-head {
+  padding: 0.9rem 1.1rem 0.7rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.8rem;
+}
+
+.pc-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: white;
+  flex-shrink: 0;
+}
+
+.pc-name {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.pc-tagline {
+  font-size: 0.83rem;
+  color: var(--ink-soft);
+  line-height: 1.4;
+  font-style: italic;
+}
+
+.pc-toggle {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.25rem 0.7rem;
+  border: none;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--ink-soft);
+  width: 100%;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.15s;
+}
+.pc-toggle:hover { background: var(--accent-light); }
+
+.pc-body {
+  display: none;
+  padding: 1rem 1.1rem;
+  border-top: 1px solid var(--border);
+  background: white;
+}
+
+.pc-body.open { display: block; }
+
+.pc-def {
+  font-size: 0.88rem;
+  line-height: 1.65;
+  margin-bottom: 0.8rem;
+  color: var(--ink);
+}
+
+.pc-example {
+  background: var(--neutral-bg);
+  border-radius: 2px;
+  padding: 0.7rem 0.9rem;
+  font-size: 0.84rem;
+  line-height: 1.7;
+}
+
+.pc-example .ex-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.35rem;
+  display: block;
+}
+
+.pc-example .ex-en { color: var(--ink); font-style: italic; margin-bottom: 0.3rem; }
+.pc-example .ex-arrow { color: var(--accent); font-family: 'DM Mono', monospace; font-size: 0.8rem; }
+.pc-example .ex-fr { color: var(--ink-soft); font-style: italic; margin-top: 0.3rem; }
+.pc-example .ex-note { font-size: 0.78rem; color: var(--ink-soft); margin-top: 0.5rem; border-top: 1px solid var(--border); padding-top: 0.4rem; }
+
+/* ─── CONSIGNES DE LECTURE ──────────────────────────── */
+.reading-instructions {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 1.8rem;
+  box-shadow: 0 2px 12px rgba(26,29,46,0.06);
+}
+.reading-header {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 1.1rem;
+}
+.reading-icon { font-size: 1.8rem; line-height: 1; }
+.reading-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+}
+.reading-sub { font-size: 0.82rem; color: var(--ink-soft); margin-top: 0.15rem; }
+.reading-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+.reading-col { display: flex; flex-direction: column; gap: 0.7rem; }
+.reading-tip {
+  display: flex;
+  gap: 0.7rem;
+  align-items: flex-start;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+.tip-icon { font-size: 1rem; flex-shrink: 0; margin-top: 0.1rem; }
+
+/* ─── QCM COMPRÉHENSION ─────────────────────────────── */
+.comp-qcm-wrap {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 1.4rem 1.6rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 2px 12px rgba(26,29,46,0.06);
+}
+.comp-qcm-header { margin-bottom: 1.4rem; }
+.comp-qcm-title {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.72rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--accent);
+  font-weight: 600;
+  display: block;
+  margin-bottom: 0.3rem;
+}
+.comp-qcm-sub { font-size: 0.82rem; color: var(--ink-soft); }
+
+.comp-card {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1.1rem 1.2rem;
+  margin-bottom: 1rem;
+  background: var(--bg);
+}
+.comp-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  margin-bottom: 0.5rem;
+}
+.comp-q {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.8rem;
+  line-height: 1.5;
+}
+.comp-options { display: flex; flex-direction: column; gap: 0.45rem; }
+.comp-opt {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border: 1.5px solid var(--border);
+  border-radius: 8px;
+  cursor: pointer;
+  background: white;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  text-align: left;
+  color: var(--ink);
+  transition: all 0.15s;
+  width: 100%;
+}
+.comp-opt:hover:not([disabled]) { border-color: var(--accent); background: var(--accent-light); }
+.comp-opt.correct { border-color: var(--correct); background: var(--correct-bg); color: var(--correct); }
+.comp-opt.wrong   { border-color: var(--wrong);   background: var(--wrong-bg);   color: var(--wrong); }
+.opt-l {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  font-weight: 700;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.comp-opt.correct .opt-l { border-color: var(--correct); color: var(--correct); }
+.comp-opt.wrong   .opt-l { border-color: var(--wrong);   color: var(--wrong); }
+.comp-fb {
+  display: none;
+  margin-top: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 7px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+}
+.comp-fb.ok  { background: var(--correct-bg); border-left: 3px solid var(--correct); color: #145a32; }
+.comp-fb.nok { background: var(--wrong-bg);   border-left: 3px solid var(--wrong);   color: #922b21; }
+
+.comp-summary {
+  background: var(--chrome);
+  color: white;
+  border-radius: 10px;
+  padding: 1.1rem 1.5rem;
+  margin-top: 1.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  font-size: 0.92rem;
+}
+.comp-summary strong { color: #a78bfa; }
+
+/* ─── SAVE BANNER ───────────────────────────────────── */
+.save-banner {
+  position: fixed;
+  bottom: 1.2rem;
+  right: 1.2rem;
+  background: var(--chrome);
+  color: rgba(255,255,255,0.85);
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.08em;
+  padding: 0.45rem 0.9rem;
+  border-radius: 20px;
+  opacity: 0;
+  transition: opacity 0.4s;
+  pointer-events: none;
+  z-index: 200;
+}
+.save-banner.show { opacity: 1; }
+
+@media (max-width: 680px) {
+  .reading-body { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <span class="kicker">Traduction · Procédés · AMC Terminale</span>
+    <h1>The Lost Generations</h1>
+  </div>
+  <div class="header-right">
+    <span class="pill pill-level">Niveau C1</span>
+    <span class="pill pill-theme">LLCER / Monde contemporain</span>
+  </div>
+</header>
+
+<div class="progress-wrap">
+  <span class="progress-txt">Exercices complétés</span>
+  <div class="progress-track"><div class="progress-fill" id="pFill"></div></div>
+  <span class="progress-txt" id="pTxt">0 / 8</span>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="goTab('texte',this)">① Texte complet</button>
+  <button class="tab" onclick="goTab('exercices',this)">② Exercices</button>
+  <button class="tab" onclick="goTab('correction',this)">③ Correction</button>
+  <button class="tab" onclick="goTab('bilan',this)">④ Bilan</button>
+</div>
+
+<div class="main">
+
+<!-- ══════════════════════════════════════════════════════
+     PANEL 1 — TEXTE COMPLET
+══════════════════════════════════════════════════════ -->
+<div class="panel active" id="panel-texte">
+  <!-- ══ CONSIGNES DE LECTURE ══════════════════════════════ -->
+  <div class="reading-instructions">
+    <div class="reading-header">
+      <span class="reading-icon">📖</span>
+      <div>
+        <div class="reading-title">Avant de lire — Consignes</div>
+        <div class="reading-sub">Lisez attentivement avant d'aborder l'article</div>
+      </div>
+    </div>
+    <div class="reading-body">
+      <div class="reading-col">
+        <div class="reading-tip">
+          <span class="tip-icon">📚</span>
+          <div><strong>Dictionnaire monolingue autorisé.</strong> En cas de blocage sur un mot, consultez un dictionnaire monolingue anglais (Oxford, Merriam-Webster) plutôt que bilingue — cela vous force à formuler la définition en anglais et enrichit votre compréhension du contexte.</div>
+        </div>
+        <div class="reading-tip">
+          <span class="tip-icon">🔍</span>
+          <div><strong>Première lecture globale.</strong> Lisez l'article en entier sans vous arrêter sur chaque mot. Identifiez le thème général, les pays évoqués et la thèse défendue.</div>
+        </div>
+        <div class="reading-tip">
+          <span class="tip-icon">✏️</span>
+          <div><strong>Deuxième lecture active.</strong> Repérez mentalement les connecteurs logiques (<em>yet, while, although, whereas…</em>) et notez sur une feuille ou dans un document les mots inconnus avec leur définition trouvée en dictionnaire monolingue.</div>
+        </div>
+      </div>
+      <div class="reading-col">
+        <div class="reading-tip">
+          <span class="tip-icon">🌍</span>
+          <div><strong>Contexte culturel.</strong> L'article mentionne les <em>Stolen Generations</em> (Australie), les <em>residential schools</em> (Canada), les <em>boarding schools</em> (États-Unis) et la politique d'assimilation māorie (Nouvelle-Zélande). Ces réalités historiques sont au cœur du paragraphe à traduire.</div>
+        </div>
+        <div class="reading-tip">
+          <span class="tip-icon">🎯</span>
+          <div><strong>Paragraphe cible.</strong> Portez une attention particulière au paragraphe <strong>§ Towards Reckoning</strong> (signalé dans le texte) — c'est celui que vous traduirez dans l'onglet Exercices.</div>
+        </div>
+      </div>
+    </div>
+    <div class="btn-row" style="margin-top:1rem;justify-content:flex-end;">
+      <button class="btn btn-main" onclick="document.getElementById('comprehension-qcm').scrollIntoView({behavior:'smooth'})">Lire l'article, puis répondre au QCM ↓</button>
+    </div>
+  </div>
+
+
+  <div class="article-wrap">
+    <span class="art-tag">The Global Herald · Special Report · March 2026</span>
+    <h2 class="art-headline">The Lost Generations: A Shared Colonial Legacy Written in Children's Lives</h2>
+    <p class="art-deck">From the Australian outback to the Canadian prairies, from New Zealand's North Island to the Navajo Nation, Indigenous children have paid the heaviest price for empire. What unites their stories is not geography — but policy.</p>
+    <div class="art-byline">By the International Affairs Desk</div>
+
+    <div class="art-body">
+
+      <p><span class="section-label">A Wound That Spans Continents</span>
+      They were taken from their homes at dawn, sometimes before their parents could even rise from sleep. Stripped of their language, their names rewritten in English, their hair cut short, their ceremonies forbidden — the children of Indigenous peoples across the English-speaking world shared a fate that governments have only recently begun to acknowledge as a cultural genocide. Australia's <em>Stolen Generations</em>, Canada's residential school survivors, New Zealand's Māori children subjected to forced assimilation, and Native American youth funnelled into federal boarding schools: their testimonies, now entering national archives and court records, reveal a harrowing pattern of deliberate destruction.</p>
+
+      <div class="pull-quote"><p>"Kill the Indian in the child" — the infamous phrase attributed to Richard Henry Pratt, founder of Pennsylvania's Carlisle Indian Industrial School in 1879, might as well have been the guiding principle of colonial child policy from Sydney to Ottawa.</p></div>
+
+      <p><span class="section-label">The Machinery of Removal</span>
+      The mechanisms varied in their details yet converged in their purpose. In Australia, between 1910 and 1970, an estimated 10 to 33 percent of Aboriginal and Torres Strait Islander children were forcibly removed from their families under legislation that granted sweeping powers to so-called <em>protectors</em> — government-appointed officials who could remove a child with no judicial oversight. In Canada, over 150,000 First Nations, Métis, and Inuit children were enrolled in residential schools run largely by the Catholic Church and funded by the federal government. The appalling discovery, since 2021, of more than 1,300 unmarked graves on former school grounds has reignited what the Truth and Reconciliation Commission had already called a "cultural, spiritual, emotional and physical" assault on Indigenous peoples.</p>
+
+      <p>Across the Pacific, New Zealand's approach to Māori children was shaped by an ideology of "smoothing the pillow of a dying race." Māori children in state schools were punished for speaking te reo Māori, their mother tongue, sometimes with physical violence. By the mid-twentieth century, te reo was on the brink of extinction, its intergenerational transmission severed by decades of institutional suppression. Meanwhile, in the United States, the Bureau of Indian Affairs operated a network of over 350 boarding schools between 1819 and 1969, where children as young as five were transported hundreds of miles from their families, often never to return.</p>
+
+      <div class="infobox">
+        <div class="infobox-title">Points communs à travers les pays</div>
+        <ul>
+          <li>Forced separation from family</li><li>Prohibition of Indigenous languages</li>
+          <li>Erasure of cultural &amp; spiritual identity</li><li>Physical and sexual abuse documented</li>
+          <li>Unmarked or anonymous burial sites</li><li>Intergenerational trauma</li>
+          <li>State-sanctioned legal frameworks</li><li>Church involvement in implementation</li>
+        </ul>
+      </div>
+
+      <p><span class="section-label">Trauma Without Borders</span>
+      What emerges from decades of testimony, academic research, and formal government inquiries is not merely a history of individual suffering but a systemic dismantling of Indigenous society itself. Intergenerational trauma — the transmission of psychological wounds across family lines — has been extensively documented in all four countries.</p>
+
+      <p>"These were not isolated acts of cruelty," argues historian Margaret Chen. "They were meticulously engineered policies, designed to sever the bond between a people and their land, their ancestry, and their future." The political will to uproot Indigenous identity was expressed, in each country, through legislation: Australia's <em>Aboriginal Protection Acts</em>, Canada's <em>Indian Act</em>, New Zealand's <em>Suppression of Tohunga Act</em>, and the United States' <em>Indian Civilization Act</em> — a grim roster of statutes that encoded dispossession into law.</p>
+
+      <p><span class="section-label">Towards Reckoning — and Its Limits</span></p>
+
+      <div class="highlight-para">
+        <p>Formal apologies have been issued: Australia's Prime Minister Kevin Rudd delivered a landmark apology to the Stolen Generations in February 2008. Canada followed with its own apology, delivered by Prime Minister Stephen Harper in June of that year. New Zealand and the United States have made more piecemeal gestures of acknowledgement. Yet survivors and their advocates are unanimous: words alone cannot undo the harm. "An apology without land, without language, without resources is a hollow gesture," said Aunty Audrey, a Wiradjuri Elder and survivor, at the 2023 Sydney Reconciliation Forum.</p>
+        <p>The road to genuine redress is long and contested. Language revitalisation programmes — te reo immersion schools in New Zealand, Navajo language nests in Arizona, Kriol literacy programmes in the Northern Territory — represent tangible steps forward. Yet the proportion of Indigenous children growing up in poverty, overrepresented in foster care and juvenile justice systems in all four countries, tells a story of structural inequality that official regret has done little to dismantle. The children of the past were stolen by policy. The children of the present are failed by its legacy.</p>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ══ QCM COMPRÉHENSION — après lecture ════════════════ -->
+  <div id="comprehension-qcm" class="comp-qcm-wrap">
+    <div class="comp-qcm-header">
+      <span class="comp-qcm-title">🧠 QCM — Compréhension de l'article</span>
+      <span class="comp-qcm-sub">Répondez après votre première lecture. Aucun score n'est comptabilisé.</span>
+    </div>
+
+    <div class="comp-card" id="cq1">
+      <div class="comp-num">Question 1 / 5</div>
+      <div class="comp-q">What is the main argument of the article?</div>
+      <div class="comp-options">
+        <button class="comp-opt" onclick="checkComp('cq1',this,false)"><span class="opt-l">A</span>Indigenous children were treated differently in each country.</button>
+        <button class="comp-opt" onclick="checkComp('cq1',this,true)"><span class="opt-l">B</span>Indigenous children across four countries share a common legacy of colonial dispossession.</button>
+        <button class="comp-opt" onclick="checkComp('cq1',this,false)"><span class="opt-l">C</span>Australia was the only country to formally apologise to Indigenous peoples.</button>
+        <button class="comp-opt" onclick="checkComp('cq1',this,false)"><span class="opt-l">D</span>Language programmes have successfully reversed the damage done to Indigenous communities.</button>
+      </div>
+      <div class="comp-fb" id="fb-cq1"></div>
+    </div>
+
+    <div class="comp-card" id="cq2">
+      <div class="comp-num">Question 2 / 5</div>
+      <div class="comp-q">What does the expression <em>"Stolen Generations"</em> refer to?</div>
+      <div class="comp-options">
+        <button class="comp-opt" onclick="checkComp('cq2',this,false)"><span class="opt-l">A</span>Children who ran away from boarding schools in the United States.</button>
+        <button class="comp-opt" onclick="checkComp('cq2',this,false)"><span class="opt-l">B</span>Māori children forbidden from speaking te reo in New Zealand.</button>
+        <button class="comp-opt" onclick="checkComp('cq2',this,true)"><span class="opt-l">C</span>Aboriginal and Torres Strait Islander children forcibly removed from their families in Australia.</button>
+        <button class="comp-opt" onclick="checkComp('cq2',this,false)"><span class="opt-l">D</span>A generation of Indigenous leaders whose political rights were stolen.</button>
+      </div>
+      <div class="comp-fb" id="fb-cq2"></div>
+    </div>
+
+    <div class="comp-card" id="cq3">
+      <div class="comp-num">Question 3 / 5</div>
+      <div class="comp-q">According to the article, what do survivors say about formal apologies?</div>
+      <div class="comp-options">
+        <button class="comp-opt" onclick="checkComp('cq3',this,false)"><span class="opt-l">A</span>They are sufficient and mark the end of colonial injustice.</button>
+        <button class="comp-opt" onclick="checkComp('cq3',this,false)"><span class="opt-l">B</span>They should be delivered by all four governments simultaneously.</button>
+        <button class="comp-opt" onclick="checkComp('cq3',this,true)"><span class="opt-l">C</span>Words alone are not enough without land, language and resources.</button>
+        <button class="comp-opt" onclick="checkComp('cq3',this,false)"><span class="opt-l">D</span>They are meaningless because they came too late.</button>
+      </div>
+      <div class="comp-fb" id="fb-cq3"></div>
+    </div>
+
+    <div class="comp-card" id="cq4">
+      <div class="comp-num">Question 4 / 5</div>
+      <div class="comp-q">What does <em>"language revitalisation programmes"</em> include? (Select the best answer)</div>
+      <div class="comp-options">
+        <button class="comp-opt" onclick="checkComp('cq4',this,false)"><span class="opt-l">A</span>Government funding for English-language teaching in Indigenous communities.</button>
+        <button class="comp-opt" onclick="checkComp('cq4',this,true)"><span class="opt-l">B</span>Immersion schools, language nests and literacy programmes in Indigenous languages.</button>
+        <button class="comp-opt" onclick="checkComp('cq4',this,false)"><span class="opt-l">C</span>University scholarships for Indigenous students to study linguistics.</button>
+        <button class="comp-opt" onclick="checkComp('cq4',this,false)"><span class="opt-l">D</span>Translation services for Indigenous communities in courts and hospitals.</button>
+      </div>
+      <div class="comp-fb" id="fb-cq4"></div>
+    </div>
+
+    <div class="comp-card" id="cq5">
+      <div class="comp-num">Question 5 / 5</div>
+      <div class="comp-q">How does the article end, and what effect does it create?</div>
+      <div class="comp-options">
+        <button class="comp-opt" onclick="checkComp('cq5',this,false)"><span class="opt-l">A</span>With a call to action, urging governments to act immediately.</button>
+        <button class="comp-opt" onclick="checkComp('cq5',this,false)"><span class="opt-l">B</span>With a statistic showing the scale of Indigenous poverty today.</button>
+        <button class="comp-opt" onclick="checkComp('cq5',this,true)"><span class="opt-l">C</span>With a chiasmus linking past and present, suggesting the injustice is ongoing.</button>
+        <button class="comp-opt" onclick="checkComp('cq5',this,false)"><span class="opt-l">D</span>With a quote from a government official promising reform.</button>
+      </div>
+      <div class="comp-fb" id="fb-cq5"></div>
+    </div>
+
+    <div class="comp-summary" id="comp-summary" style="display:none;">
+      <span id="comp-score-msg"></span>
+      <button class="btn btn-main" onclick="goTab('exercices', document.querySelectorAll('.tab')[1])">Passer aux exercices de traduction →</button>
+    </div>
+  </div>
+
+
+  <div class="btn-row" style="margin-top:1.5rem;justify-content:flex-end;">
+    <button class="btn btn-main" onclick="goTab('exercices', document.querySelectorAll('.tab')[1])">Passer aux exercices →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PANEL 2 — EXERCICES DE TRADUCTION
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-exercices">
+
+  <!-- ══ MINI-COURS ══════════════════════════════════════════ -->
+  <div id="minicours-wrap">
+
+  <div class="capsule-notes">
+    <div class="capsule-notes-icon">✏️</div>
+    <div class="capsule-notes-text">
+      <strong>Avant de commencer</strong> — Munissez-vous d'une feuille ou d'un document de notes. 
+      Pendant le cours ci-dessous, notez pour chaque procédé : son <em>nom</em>, sa <em>définition en une phrase</em> et un <em>exemple personnel</em>. 
+      Ces notes vous seront utiles pour les exercices.
+    </div>
+  </div>
+
+  <div class="procedes-grid" id="procedes-grid"></div>
+
+  <div class="btn-row" style="justify-content:flex-end;margin:1.5rem 0 2.5rem;">
+    <button class="btn btn-main" onclick="showExercices()">Passer aux exercices →</button>
+  </div>
+  <hr style="border:none;border-top:2px solid var(--accent);margin-bottom:2.5rem;">
+  </div>
+  <!-- ══ FIN MINI-COURS ══════════════════════════════════════ -->
+
+  <div id="exercices-wrap">
+
+  <!-- Texte source sticky -->
+  <div class="source-block">
+    <span class="label">Texte source — § Towards Reckoning (à traduire) <span class="info-tip" data-tip="Les mots soulignés dans le texte correspondent chacun à un procédé de traduction. La légende des couleurs est indiquée ci-dessous.">ⓘ</span></span>
+    <p>
+      Formal apologies have been issued: Australia's Prime Minister Kevin Rudd <span class="ann" data-p="emprunt">delivered a landmark apology</span> to the <span class="ann" data-p="emprunt">Stolen Generations</span> in February 2008. Canada followed with its own apology, delivered by Prime Minister Stephen Harper in June of that year. New Zealand and the United States have made more <span class="ann" data-p="etoffement">piecemeal</span> gestures of acknowledgement. Yet survivors and their <span class="ann" data-p="etoffement">advocates</span> are unanimous: <span class="ann" data-p="transposition">words alone cannot undo the harm</span>. "An apology without land, without language, without resources is a <span class="ann" data-p="equivalence">hollow gesture</span>," said <span class="ann" data-p="adaptation">Aunty Audrey</span>, a <span class="ann" data-p="adaptation">Wiradjuri Elder</span> and survivor, at the 2023 Sydney Reconciliation Forum.
+      <br><br>
+      The road to genuine <span class="ann" data-p="emprunt">redress</span> is long and contested. <span class="ann" data-p="transposition">Language revitalisation programmes</span> — te reo immersion schools in New Zealand, Navajo language nests in Arizona, Kriol literacy programmes in the Northern Territory — represent tangible steps forward. Yet the proportion of Indigenous children <span class="ann" data-p="modulation">growing up in poverty</span>, <span class="ann" data-p="etoffement">overrepresented</span> in foster care and juvenile justice systems in all four countries, tells a story of <span class="ann" data-p="transposition">structural inequality</span> that official regret has done little to dismantle. <span class="ann" data-p="modulation">The children of the past were stolen by policy. The children of the present are failed by its legacy.</span>
+    </p>
+    <div class="legend">
+      <span class="legend-item" style="background:var(--c-transposition-bg);color:var(--c-transposition);"><span class="leg-dot" style="background:var(--c-transposition)"></span>Transposition</span>
+      <span class="legend-item" style="background:var(--c-modulation-bg);color:var(--c-modulation);"><span class="leg-dot" style="background:var(--c-modulation)"></span>Modulation</span>
+      <span class="legend-item" style="background:var(--c-equivalence-bg);color:var(--c-equivalence);"><span class="leg-dot" style="background:var(--c-equivalence)"></span>Équivalence</span>
+      <span class="legend-item" style="background:var(--c-calque-bg);color:var(--c-calque);"><span class="leg-dot" style="background:var(--c-calque)"></span>Étoffement</span>
+      <span class="legend-item" style="background:var(--c-emprunt-bg);color:var(--c-emprunt);"><span class="leg-dot" style="background:var(--c-emprunt)"></span>Emprunt / Calque</span>
+      <span class="legend-item" style="background:var(--c-adaptation-bg);color:var(--c-adaptation);"><span class="leg-dot" style="background:var(--c-adaptation)"></span>Adaptation</span>
+    </div>
+  </div>
+
+  <!-- ─── EXO 1 : QCM — IDENTIFIER LE PROCÉDÉ ─── -->
+  <div class="exo-section-title">A · Identifier le procédé (QCM)</div>
+
+  <!-- Exo 1a -->
+  <div class="exo-card" id="exo-1a">
+    <div class="exo-header">
+      <span class="exo-num">EXO 1A</span>
+    </div>
+    <div class="exo-consigne">Lisez la traduction proposée. Quel procédé a été utilisé pour traduire le groupe souligné ?</div>
+    <div class="en-extract">
+      "<em>Words alone cannot <u>undo the harm</u>."</em><br>
+      → « Les mots seuls sont impuissants à <u>réparer le préjudice</u>. »
+    </div>
+    <div class="qcm-options">
+      <button class="qcm-option" onclick="checkQCM('1a', this, false)"><span class="opt-letter">A</span> Le verbe <em>cannot undo</em> est rendu par un groupe adjectival + infinitif</button>
+      <button class="qcm-option" onclick="checkQCM('1a', this, false)"><span class="opt-letter">B</span> L'expression <em>undo the harm</em> est remplacée par une expression figée équivalente</button>
+      <button class="qcm-option" onclick="checkQCM('1a', this, true)"><span class="opt-letter">C</span> Le verbe <em>undo</em> change de catégorie grammaticale : il devient un nom verbal (<em>réparer</em> → le fait de réparer)</button>
+      <button class="qcm-option" onclick="checkQCM('1a', this, false)"><span class="opt-letter">D</span> Le terme anglais <em>harm</em> est conservé tel quel dans la traduction</button>
+    </div>
+    <div class="exo-feedback" id="fb-1a"></div>
+  </div>
+
+  <!-- Exo 1b -->
+  <div class="exo-card" id="exo-1b">
+    <div class="exo-header">
+      <span class="exo-num">EXO 1B</span>
+    </div>
+    <div class="exo-consigne">Quel procédé permet de passer de la construction passive anglaise à la tournure active française ?</div>
+    <div class="en-extract">
+      « <em>The children of the present <u>are failed</u> by its legacy.</em> »<br>
+      → « Les enfants d'aujourd'hui <u>sont les victimes</u> de cet héritage. »
+    </div>
+    <div class="qcm-options">
+      <button class="qcm-option" onclick="checkQCM('1b', this, false)"><span class="opt-letter">A</span> Le participe passé <em>failed</em> est rendu par un adjectif de même nature en français</button>
+      <button class="qcm-option" onclick="checkQCM('1b', this, true)"><span class="opt-letter">B</span> La voix passive (<em>are failed by</em>) est rendue par une construction nominale active qui change l'angle d'observation</button>
+      <button class="qcm-option" onclick="checkQCM('1b', this, false)"><span class="opt-letter">C</span> La réalité culturelle anglo-saxonne <em>legacy</em> est remplacée par un équivalent culturel français</button>
+      <button class="qcm-option" onclick="checkQCM('1b', this, false)"><span class="opt-letter">D</span> Des mots sont ajoutés en français pour expliciter ce qu'un seul mot anglais exprime</button>
+    </div>
+    <div class="exo-feedback" id="fb-1b"></div>
+  </div>
+
+  <!-- Exo 1c -->
+  <div class="exo-card" id="exo-1c">
+    <div class="exo-header">
+      <span class="exo-num">EXO 1C</span>
+    </div>
+    <div class="exo-consigne">Dans la traduction suivante, comment le traducteur a-t-il rendu le terme <em>redress</em> ?</div>
+    <div class="en-extract">
+      « <em>The road to genuine <u>redress</u> is long and contested.</em> »<br>
+      → « Le chemin vers une véritable <u>réparation</u> est long et semé d'embûches. »
+    </div>
+    <div class="qcm-options">
+      <button class="qcm-option" onclick="checkQCM('1c', this, false)"><span class="opt-letter">A</span> Le mot <em>redress</em> est conservé tel quel dans la traduction française</button>
+      <button class="qcm-option" onclick="checkQCM('1c', this, false)"><span class="opt-letter">B</span> Le concept de <em>redress</em> est remplacé par une réalité juridique spécifique au droit français</button>
+      <button class="qcm-option" onclick="checkQCM('1c', this, true)"><span class="opt-letter">C</span> La structure du terme anglais est traduite littéralement, mot pour mot, en français <span class="info-tip" data-tip="Calque : on traduit chaque élément du mot ou de l'expression mot à mot. Ex : 'skyscraper' → 'gratte-ciel' (scrape=gratter, sky=ciel).">ⓘ</span></button>
+      <button class="qcm-option" onclick="checkQCM('1c', this, false)"><span class="opt-letter">D</span> Le point de vue exprimé par <em>redress</em> est inversé pour mieux correspondre au génie du français</button>
+    </div>
+    <div class="exo-feedback" id="fb-1c"></div>
+  </div>
+
+  <!-- ─── EXO 2 : LACUNES ─── -->
+  <div class="exo-section-title">B · Compléter la traduction (lacunes)</div>
+
+  <!-- Exo 2a : étoffement -->
+  <div class="exo-card" id="exo-2a">
+    <div class="exo-header">
+      <span class="exo-num">EXO 2A</span>
+      <span class="procede-badge" style="background:var(--c-calque);color:white">Étoffement</span>
+    </div>
+    <div class="exo-consigne"><strong>Étoffement.</strong> En anglais, <em>piecemeal</em> est un seul adjectif. Complétez la traduction française — qui nécessite plusieurs mots pour rendre le même sens.</div>
+    <div class="en-extract">
+      « New Zealand and the United States have made more <em>piecemeal</em> gestures of acknowledgement. »
+    </div>
+    <div class="lacune-text">
+      La Nouvelle-Zélande et les États-Unis n'ont accompli que des gestes de reconnaissance 
+      <input class="fill-input" id="fill-2a" oninput="saveData()" placeholder="________" size="20">
+      .
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-main" onclick="checkFill('2a', ['au coup par coup','fragmentaires','partiels et insuffisants','isolés et insuffisants'])">Vérifier</button>
+      <button class="btn btn-ghost" onclick="showIndice('2a','Pensez à une locution adverbiale ou adjectivale : l\'idée est celle d\'une action parcellaire, sans vision d\'ensemble.')">Indice</button>
+    </div>
+    <div class="exo-feedback" id="fb-2a"></div>
+  </div>
+
+  <!-- Exo 2b : transposition -->
+  <div class="exo-card" id="exo-2b">
+    <div class="exo-header">
+      <span class="exo-num">EXO 2B</span>
+      <span class="procede-badge" style="background:var(--c-transposition);color:white">Transposition</span>
+    </div>
+    <div class="exo-consigne"><strong>Transposition.</strong> <em>Language revitalisation programmes</em> est un groupe nominal complexe. Traduisez-le en français en changeant la structure grammaticale (nom → verbe ou adjectif → nom).</div>
+    <div class="en-extract">
+      « <em>Language revitalisation programmes</em> — te reo immersion schools in New Zealand… »
+    </div>
+    <div class="lacune-text">
+      <input class="fill-input" id="fill-2b" oninput="saveData()" placeholder="________________________" size="35">
+      — les écoles d'immersion en te reo en Nouvelle-Zélande…
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-main" onclick="checkFill('2b', ['les programmes de revitalisation linguistique','des programmes visant à revitaliser les langues','les initiatives de revitalisation des langues autochtones','les programmes pour revitaliser les langues'])">Vérifier</button>
+      <button class="btn btn-ghost" onclick="showIndice('2b','Le groupe nominal anglais place les modificateurs avant le nom. En français, on déplace le modificateur après le nom, souvent avec «&nbsp;de&nbsp;».')">Indice</button>
+    </div>
+    <div class="exo-feedback" id="fb-2b"></div>
+  </div>
+
+  <!-- Exo 2c : adaptation -->
+  <div class="exo-card" id="exo-2c">
+    <div class="exo-header">
+      <span class="exo-num">EXO 2C</span>
+      <span class="procede-badge" style="background:var(--c-adaptation);color:white">Adaptation</span>
+    </div>
+    <div class="exo-consigne"><strong>Adaptation.</strong> <em>"Aunty Audrey, a Wiradjuri Elder"</em> contient des réalités culturelles propres aux peuples autochtones d'Australie. Complétez la traduction en adaptant ces éléments pour un lectorat francophone, tout en les explicitant.</div>
+    <div class="en-extract">
+      « …said <em>Aunty Audrey, a Wiradjuri Elder</em> and survivor, at the 2023 Sydney Reconciliation Forum. »
+    </div>
+    <div class="lacune-text">
+      …a déclaré 
+      <input class="fill-input" id="fill-2c" oninput="saveData()" placeholder="________________________" size="38">
+      , survivante, lors du Forum de réconciliation de Sydney en 2023.
+    </div>
+    <div class="btn-row">
+      <button class="btn btn-main" onclick="checkFill('2c', ['Audrey','tante Audrey','Aunty Audrey, doyenne de la communauté wiradjuri','Audrey, une doyenne wiradjuri','Audrey, ancienne wiradjuri','Audrey, figure aînée de la communauté wiradjuri'])">Vérifier</button>
+      <button class="btn btn-ghost" onclick="showIndice('2c','« Aunty » est un titre de respect envers une femme aînée autochtone, sans équivalent exact en français. On peut expliciter : « une figure aînée » ou « une doyenne ». « Elder » se traduit par « aîné(e) » ou « ancien(ne) ».')">Indice</button>
+    </div>
+    <div class="exo-feedback" id="fb-2c"></div>
+  </div>
+
+  <!-- ─── EXO 3 : CHOISIR LA MEILLEURE TRADUCTION ─── -->
+  <div class="exo-section-title">C · Choisir la meilleure traduction</div>
+
+  <!-- Exo 3a : hollow gesture = équivalence -->
+  <div class="exo-card" id="exo-3a">
+    <div class="exo-header">
+      <span class="exo-num">EXO 3A</span>
+      <span class="procede-badge" style="background:var(--c-equivalence);color:white">Équivalence</span>
+    </div>
+    <div class="exo-consigne"><strong>Équivalence.</strong> <em>"A hollow gesture"</em> est une expression idiomatique. Quelle traduction rend le mieux son sens et son registre en français ?</div>
+    <div class="en-extract">« An apology without land, without language, without resources is a <em>hollow gesture</em>. »</div>
+    <div class="choice-grid">
+      <button class="choice-card" onclick="checkChoice('3a', this, false)">
+        <div class="choice-label">Proposition A</div>
+        <div class="choice-text">« un geste hollow »</div>
+      </button>
+      <button class="choice-card" onclick="checkChoice('3a', this, false)">
+        <div class="choice-label">Proposition B</div>
+        <div class="choice-text">« un geste vide »</div>
+      </button>
+      <button class="choice-card" onclick="checkChoice('3a', this, true)">
+        <div class="choice-label">Proposition C ✓</div>
+        <div class="choice-text">« un geste vide de sens » / « un geste creux »</div>
+      </button>
+      <button class="choice-card" onclick="checkChoice('3a', this, false)">
+        <div class="choice-label">Proposition D</div>
+        <div class="choice-text">« un geste peu sincère »</div>
+      </button>
+    </div>
+    <div class="exo-feedback" id="fb-3a"></div>
+  </div>
+
+  <!-- Exo 3b : growing up in poverty = modulation -->
+  <div class="exo-card" id="exo-3b">
+    <div class="exo-header">
+      <span class="exo-num">EXO 3B</span>
+      <span class="procede-badge" style="background:var(--c-modulation);color:white">Modulation</span>
+    </div>
+    <div class="exo-consigne"><strong>Modulation.</strong> <em>"Growing up in poverty"</em> décrit une réalité de manière dynamique (processus). Quelle traduction applique une modulation en changeant de perspective ?</div>
+    <div class="en-extract">« …the proportion of Indigenous children <em>growing up in poverty</em>… »</div>
+    <div class="choice-grid">
+      <button class="choice-card" onclick="checkChoice('3b', this, false)">
+        <div class="choice-label">Proposition A</div>
+        <div class="choice-text">« grandissant dans la pauvreté »</div>
+      </button>
+      <button class="choice-card" onclick="checkChoice('3b', this, true)">
+        <div class="choice-label">Proposition B ✓</div>
+        <div class="choice-text">« dont l'enfance se passe dans la misère »</div>
+      </button>
+      <button class="choice-card" onclick="checkChoice('3b', this, false)">
+        <div class="choice-label">Proposition C</div>
+        <div class="choice-text">« qui grandissent pauvres »</div>
+      </button>
+      <button class="choice-card" onclick="checkChoice('3b', this, false)">
+        <div class="choice-label">Proposition D</div>
+        <div class="choice-text">« élevés dans la pauvreté »</div>
+      </button>
+    </div>
+    <div class="exo-feedback" id="fb-3b"></div>
+  </div>
+
+  <!-- ─── EXO 4 : TRADUCTION LIBRE ─── -->
+  <div class="exo-section-title">D · Traduction libre + comparaison</div>
+
+  <!-- Exo 4a -->
+  <div class="exo-card" id="exo-4a">
+    <div class="exo-header">
+      <span class="exo-num">EXO 4A</span>
+      <span class="procede-badge" style="background:var(--accent);color:white">Tous procédés</span>
+    </div>
+    <div class="exo-consigne" style="color:var(--ink);">Traduisez librement le passage suivant en français soigné et <span class="info-tip" data-tip="Idiomatique : qui respecte les tournures naturelles propres au français — ni trop littéral, ni trop libre. Une traduction idiomatique sonne « juste » pour un locuteur natif.">idiomatique</span>. Cherchez à utiliser au moins <strong>deux procédés différents</strong>. Comparez ensuite avec la traduction de référence.</div>
+    <div class="en-extract">
+      « Yet survivors and their advocates are unanimous: words alone cannot undo the harm. "An apology without land, without language, without resources is a hollow gesture," said Aunty Audrey, a Wiradjuri Elder and survivor, at the 2023 Sydney Reconciliation Forum. »
+    </div>
+    <textarea class="libre-input" id="libre-4a" oninput="saveData()" placeholder="Votre traduction…"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-main" onclick="showLibreRef('4a')">Comparer avec la référence</button>
+    </div>
+    <div class="exo-feedback" id="fb-4a"></div>
+  </div>
+
+  <!-- Exo 4b — phrase finale chiasme -->
+  <div class="exo-card" id="exo-4b">
+    <div class="exo-header">
+      <span class="exo-num">EXO 4B</span>
+      <span class="procede-badge" style="background:var(--c-modulation);color:white">Modulation + Transposition</span>
+    </div>
+    <div class="exo-consigne">Ces deux phrases forment un <strong>chiasme</strong> <span class="info-tip" data-tip="Chiasme : figure de style qui dispose deux éléments symétriques en ordre inversé (AB / BA). Ex : « Les enfants du passé… / Les enfants du présent… » — la structure se répète en miroir, créant un effet rhétorique frappant.">ⓘ</span> stylistique fort. Traduisez-les en conservant le parallélisme et la force rhétorique. Identifiez ensuite le ou les procédés utilisés.</div>
+    <div class="en-extract">
+      « The children of the past were stolen by policy.<br>
+      The children of the present are failed by its legacy. »
+    </div>
+    <textarea class="libre-input" id="libre-4b" oninput="saveData()" placeholder="Votre traduction…"></textarea>
+    <div class="btn-row">
+      <button class="btn btn-main" onclick="showLibreRef('4b')">Comparer avec la référence</button>
+    </div>
+    <div class="exo-feedback" id="fb-4b"></div>
+  </div>
+
+
+  <!-- ══ EXERCICE TRADUCTION PHRASE PAR PHRASE ══ -->
+  <div class="full-translate-exo" id="full-translate-wrap">
+    <div class="full-translate-header">
+      <span class="full-translate-label">✍️ Mise en pratique — Traduisez phrase par phrase</span>
+    </div>
+    <div class="full-translate-body">
+      <p class="full-translate-consigne">
+        À l'aide des exercices précédents, traduisez chaque phrase en français soigné. Cliquez sur <strong>« Voir la correction »</strong> après chaque phrase pour comparer votre production et valider — ou non — votre proposition.
+      </p>
+      <div id="sentences-container"></div>
+    </div>
+  </div>
+  </div><!-- /exercices-wrap -->
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PANEL 3 — CORRECTION COMMENTÉE
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-correction">
+
+  <div class="correction-intro" id="correction-intro-text">
+    <strong>Traduction co-construite</strong> — chaque phrase affiche la version que vous avez retenue (la vôtre ou la référence). La traduction n'est jamais unique : toute proposition idiomatique qui respecte le sens et le registre est recevable.
+  </div>
+
+  <!-- Bloc dynamique : alimenté par goToCorrection() selon les choix de l'élève -->
+  <div class="full-translation" id="dynamic-translation">
+    <p style="font-style:italic;color:var(--ink-soft);font-size:0.9rem;">
+      Revenez ici après avoir complété l'exercice de traduction phrase par phrase pour voir votre version co-construite.
+    </p>
+  </div>
+
+  <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--ink);margin-bottom:1rem;">Tableau des procédés utilisés</h3>
+
+
+  <div style="overflow-x:auto;">
+  <table class="annotation-table">
+    <thead>
+      <tr>
+        <th>Texte anglais</th>
+        <th>Procédé</th>
+        <th>Traduction de référence</th>
+        <th>Justification</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>delivered a landmark apology</td>
+        <td>Calque + Transposition</td>
+        <td>a formulé des excuses historiques</td>
+        <td><em>Landmark</em> (jalon/borne) → « historiques ». <em>Deliver</em> (<span class="info-tip" data-tip="GV : groupe verbal">GV</span>) → « formuler » : <span class="info-tip" data-tip="Transposition verbale : le verbe anglais devient un verbe français de sens équivalent mais de construction différente.">transposition verbale</span>.</td>
+      </tr>
+      <tr>
+        <td>Stolen Generations</td>
+        <td>Calque partiel</td>
+        <td>Générations volées</td>
+        <td>Traduction littérale du nom propre consacré, conservé comme terme historique reconnu.</td>
+      </tr>
+      <tr>
+        <td>piecemeal</td>
+        <td>Étoffement</td>
+        <td>au coup par coup</td>
+        <td>Un mot anglais → locution de quatre mots. Le français exige davantage de lexèmes pour rendre la nuance d'une action parcellaire.</td>
+      </tr>
+      <tr>
+        <td>advocates</td>
+        <td>Étoffement / Choix lexical</td>
+        <td>défenseurs (de leur cause)</td>
+        <td><em>Advocates</em> désigne des partisans actifs. « Défenseurs » est plus explicite en français que le faux-ami « avocats ».</td>
+      </tr>
+      <tr>
+        <td>words alone cannot undo the harm</td>
+        <td>Transposition</td>
+        <td>les mots seuls sont impuissants à réparer le préjudice</td>
+        <td>Verbe <em>undo</em> → GN « impuissants à » + infinitif. Changement de catégorie : verbe → adjectif.</td>
+      </tr>
+      <tr>
+        <td>a hollow gesture</td>
+        <td>Équivalence</td>
+        <td>un geste vide de sens</td>
+        <td>Expression idiomatique anglaise → équivalent fonctionnel français. « Hollow » seul = « creux », insuffisant en contexte.</td>
+      </tr>
+      <tr>
+        <td>Aunty Audrey, a Wiradjuri Elder</td>
+        <td>Adaptation</td>
+        <td>Audrey, doyenne de la communauté wiradjuri</td>
+        <td>Réalité culturelle autochtone sans équivalent français. « Aunty » (titre de respect) → omis ou explicité. <em>Elder</em> → « doyenne / ancienne ».</td>
+      </tr>
+      <tr>
+        <td>redress</td>
+        <td>Calque</td>
+        <td>réparation</td>
+        <td>Terme juridique/politique traduit par son équivalent direct. Pas d'emprunt ici car le calque existe et est usité en français.</td>
+      </tr>
+      <tr>
+        <td>Language revitalisation programmes</td>
+        <td>Transposition</td>
+        <td>Les programmes de revitalisation linguistique</td>
+        <td>Nom <em>language</em> (antéposé) → adjectif <em>linguistique</em> (postposé). Structure N+N anglaise → N+Adj français.</td>
+      </tr>
+      <tr>
+        <td>growing up in poverty</td>
+        <td>Modulation</td>
+        <td>dont l'enfance se passe dans la misère</td>
+        <td>Point de vue processuel (grandir) → point de vue circonstanciel (l'enfance se passe). Changement de focalisation.</td>
+      </tr>
+      <tr>
+        <td>overrepresented</td>
+        <td>Étoffement / Emprunt</td>
+        <td>surreprésentés</td>
+        <td>Ici, dépouillement : le préfixe <em>over-</em> → <em>sur-</em>. <span class="info-tip" data-tip="Calque morphologique : reproduction de la structure interne du mot. Le préfixe over- devient sur- (surreprésenté), sans changer le sens.">Calque morphologique</span> direct, terme statistique consacré.</td>
+      </tr>
+      <tr>
+        <td>The children of the present are failed by its legacy.</td>
+        <td>Modulation</td>
+        <td>Les enfants d'aujourd'hui sont les victimes de son héritage.</td>
+        <td>Passif anglais (<em>are failed by</em>) → tournure nominale active. Changement de perspective : agent/patient inversés.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="btn-row" style="margin-top:2rem;justify-content:flex-end;">
+    <button class="btn btn-main" onclick="computeScore(); goTab('bilan', document.querySelectorAll('.tab')[3])">Voir mon bilan →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════════════
+     PANEL 4 — BILAN
+══════════════════════════════════════════════════════ -->
+<div class="panel" id="panel-bilan">
+
+  <div class="score-wrap">
+    <div class="score-ring">
+      <div class="score-n" id="sNum">—</div>
+      <div class="score-sub-label">exercices validés</div>
+    </div>
+    <div class="score-msg" id="sMsg">Complétez les exercices</div>
+    <div class="score-sub" id="sSub">Retournez à l'onglet Exercices.</div>
+    <div class="btn-row" style="justify-content:center;margin-top:1rem;">
+      <button class="btn btn-outline" onclick="goTab('exercices', document.querySelectorAll('.tab')[1])">Retour aux exercices</button>
+      <button class="btn btn-main" onclick="goTab('correction', document.querySelectorAll('.tab')[2])">Revoir la correction</button>
+    </div>
+  </div>
+
+  <div class="procede-recap" id="bilanRecap"></div>
+
+</div>
+</div><!-- /main -->
+
+<script>
+// ─── MINI-COURS DATA ─────────────────────────────────────────────
+const procedesLecon = [
+  {
+    name: 'Emprunt',
+    icon: 'E',
+    color: '#6b3a8b',
+    tagline: 'On garde le mot anglais tel quel.',
+    def: 'On emprunte un mot de la langue source car il n\'existe pas d\'équivalent en français, ou parce que le terme est consacré.',
+    en: 'She attended a <u>brunch</u> on Sunday.',
+    fr: 'Elle a assisté à un <u>brunch</u> dimanche.',
+    note: 'Le mot « brunch » n\'a pas d\'équivalent français — il est emprunté tel quel.'
+  },
+  {
+    name: 'Calque',
+    icon: 'C',
+    color: '#5b3a8b',
+    tagline: 'On traduit mot à mot la structure étrangère.',
+    def: 'On traduit littéralement les éléments d\'une expression ou d\'un mot composé, en respectant la structure de la langue source.',
+    en: '<u>Skyscraper</u>',
+    fr: '<u>Gratte-ciel</u>',
+    note: '« Gratte-ciel » est un calque de <em>skyscraper</em> : chaque élément est traduit littéralement (<em>scrape</em> = gratter, <em>sky</em> = ciel).'
+  },
+  {
+    name: 'Transposition',
+    icon: 'T',
+    color: '#5a6b50',
+    tagline: 'On change la catégorie grammaticale sans changer le sens.',
+    def: 'Un verbe devient un nom, un adjectif devient un adverbe, etc. C\'est l\'un des procédés les plus fréquents entre l\'anglais et le français.',
+    en: 'He <u>decided to leave</u> early.',
+    fr: 'Il a pris la <u>décision de partir</u> tôt.',
+    note: 'Le verbe <em>decided</em> devient le nom « décision ». La catégorie grammaticale change, le sens reste identique.'
+  },
+  {
+    name: 'Modulation',
+    icon: 'M',
+    color: '#8b3a2a',
+    tagline: 'On change de point de vue, d\'image ou de perspective.',
+    def: 'La traduction n\'adopte pas la même perspective que l\'original. On dit la même chose, mais d\'un angle différent — souvent en passant du positif au négatif, de la cause à l\'effet, de l\'actif au passif.',
+    en: 'It is <u>not difficult</u> to understand.',
+    fr: 'C\'est <u>facile</u> à comprendre.',
+    note: 'L\'anglais dit « pas difficile » (négatif) ; le français dit « facile » (positif). Le sens est identique, le point de vue est inversé.'
+  },
+  {
+    name: 'Équivalence',
+    icon: 'É',
+    color: '#b5622b',
+    tagline: 'On remplace une expression figée par son équivalent idiomatique.',
+    def: 'Une expression figée, une interjection ou une formule culturelle est rendue par l\'expression figée équivalente en français — pas par une traduction littérale.',
+    en: 'It\'s <u>raining cats and dogs</u>.',
+    fr: 'Il <u>pleut des cordes</u>.',
+    note: 'Traduire littéralement donnerait « il pleut des chats et des chiens » — un non-sens. L\'équivalence cherche l\'expression figée correspondante.'
+  },
+  {
+    name: 'Adaptation',
+    icon: 'A',
+    color: '#8b6b3a',
+    tagline: 'On remplace une réalité culturelle par son équivalent dans la culture cible.',
+    def: 'Quand une réalité culturelle n\'existe pas dans la culture cible, on la remplace par une réalité analogue, ou on l\'explicite pour le lectorat.',
+    en: 'He plays <u>cricket</u> on weekends.',
+    fr: 'Il joue au <u>tennis</u> le week-end.',
+    note: 'Le cricket est peu connu en France. Selon le contexte, on peut adapter par un sport équivalent ou expliciter : « il joue au cricket, sport national anglais ».'
+  }
+];
+
+// Build mini-cours cards
+const grid = document.getElementById('procedes-grid');
+procedesLecon.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'pc-card';
+  card.innerHTML = `
+    <div class="pc-head" style="border-left:4px solid ${p.color}">
+      <div class="pc-icon" style="background:${p.color}">${p.icon}</div>
+      <div>
+        <div class="pc-name" style="color:${p.color}">${p.name}</div>
+        <div class="pc-tagline">${p.tagline}</div>
+      </div>
+    </div>
+    <button class="pc-toggle" onclick="togglePC(${i})">▸ Voir l'exemple</button>
+    <div class="pc-body" id="pc-body-${i}">
+      <div class="pc-def">${p.def}</div>
+      <div class="pc-example" style="background:${p.bgColor}">
+        <span class="ex-label">Exemple</span>
+        <div class="ex-en">${p.en}</div>
+        <div class="ex-arrow">↓</div>
+        <div class="ex-fr">${p.fr}</div>
+        <div class="ex-note">${p.note}</div>
+      </div>
+    </div>
+  `;
+  grid.appendChild(card);
+});
+
+function togglePC(i) {
+  const body = document.getElementById('pc-body-' + i);
+  const btn = body.previousElementSibling;
+  const open = body.classList.toggle('open');
+  btn.textContent = open ? '▾ Masquer' : '▸ Voir l\'exemple';
+}
+
+function showExercices() {
+  document.getElementById('minicours-wrap').style.display = 'none';
+  document.getElementById('exercices-wrap').style.display = 'block';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// Hide exercices on load, show minicours
+document.getElementById('exercices-wrap').style.display = 'none';
+
+// ─── TRADUCTION PHRASE PAR PHRASE ───────────────────────────────
+const sentences = [
+  {
+    en: "Formal apologies have been issued: Australia's Prime Minister Kevin Rudd delivered a landmark apology to the Stolen Generations in February 2008.",
+    fr: "Des excuses formelles ont été présentées : le Premier ministre australien Kevin Rudd a formulé des excuses historiques à l\'égard des Générations volées en février 2008.",
+    note: "<strong>Procédés :</strong> calque (<em>Stolen Generations</em> → « Générations volées ») ; calque + transposition (<em>delivered a landmark apology</em> → « a formulé des excuses historiques »)."
+  },
+  {
+    en: "Canada followed with its own apology, delivered by Prime Minister Stephen Harper in June of that year.",
+    fr: "Le Canada lui a emboîté le pas avec ses propres excuses, prononcées par le Premier ministre Stephen Harper en juin de la même année.",
+    note: "<strong>Procédés :</strong> équivalence (<em>followed</em> → « lui a emboîté le pas ») ; transposition (<em>delivered</em> → « prononcées », participe postposé)."
+  },
+  {
+    en: "New Zealand and the United States have made more piecemeal gestures of acknowledgement.",
+    fr: "La Nouvelle-Zélande et les États-Unis n\'ont accompli que des gestes de reconnaissance au coup par coup.",
+    note: "<strong>Procédé :</strong> étoffement (<em>piecemeal</em>, 1 mot → « au coup par coup », 4 mots)."
+  },
+  {
+    en: "Yet survivors and their advocates are unanimous: words alone cannot undo the harm.",
+    fr: "Pourtant, les survivants et leurs défenseurs sont unanimes : les mots seuls sont impuissants à réparer le préjudice.",
+    note: "<strong>Procédés :</strong> étoffement (<em>advocates</em> → « défenseurs ») ; transposition (<em>cannot undo</em>, verbe → « impuissants à réparer », adjectif + infinitif)."
+  },
+  {
+    en: '"An apology without land, without language, without resources is a hollow gesture," said Aunty Audrey, a Wiradjuri Elder and survivor, at the 2023 Sydney Reconciliation Forum.',
+    fr: "« Des excuses sans terres, sans langue, sans ressources, c\'est un geste vide de sens », a déclaré Audrey, doyenne de la communauté wiradjuri et survivante, lors du Forum de réconciliation de Sydney en 2023.",
+    note: "<strong>Procédés :</strong> équivalence (<em>hollow gesture</em> → « geste vide de sens ») ; adaptation (<em>Aunty Audrey, a Wiradjuri Elder</em> → « Audrey, doyenne de la communauté wiradjuri »)."
+  },
+  {
+    en: "The road to genuine redress is long and contested.",
+    fr: "Le chemin vers une véritable réparation est long et semé d\'embûches.",
+    note: "<strong>Procédés :</strong> calque (<em>redress</em> → « réparation ») ; modulation (<em>contested</em> → « semé d\'embûches » : résultat → image concrète)."
+  },
+  {
+    en: "Language revitalisation programmes — te reo immersion schools in New Zealand, Navajo language nests in Arizona, Kriol literacy programmes in the Northern Territory — represent tangible steps forward.",
+    fr: "Les programmes de revitalisation linguistique — les écoles d\'immersion en te reo en Nouvelle-Zélande, les « nids linguistiques » navajo en Arizona, les programmes d\'alphabétisation en kriol dans le Territoire du Nord — représentent des avancées concrètes.",
+    note: "<strong>Procédé :</strong> transposition (<em>language revitalisation</em>, nom + nom → « revitalisation linguistique », nom + adjectif) ; calque (<em>language nests</em> → « nids linguistiques »)."
+  },
+  {
+    en: "Yet the proportion of Indigenous children growing up in poverty, overrepresented in foster care and juvenile justice systems in all four countries, tells a story of structural inequality that official regret has done little to dismantle.",
+    fr: "Pourtant, la proportion d\'enfants autochtones dont l\'enfance se passe dans la misère, surreprésentés dans les systèmes de placement familial et de justice juvénile dans les quatre pays, raconte une histoire d\'inégalité structurelle que les regrets officiels n\'ont guère contribué à démanteler.",
+    note: "<strong>Procédés :</strong> modulation (<em>growing up in poverty</em> → « dont l\'enfance se passe dans la misère ») ; calque morphologique (<em>overrepresented</em> → « surreprésentés »)."
+  },
+  {
+    en: "The children of the past were stolen by policy. The children of the present are failed by its legacy.",
+    fr: "Les enfants d\'hier ont été volés par une politique. Les enfants d\'aujourd\'hui sont les victimes de son héritage.",
+    note: "<strong>Procédés :</strong> transposition (<em>of the past / of the present</em> → « d\'hier / d\'aujourd\'hui ») ; modulation (<em>are failed by</em>, passif → « sont les victimes de », tournure nominale active). Le chiasme est maintenu."
+  }
+];
+
+const validations = {};
+
+function buildSentences() {
+  const container = document.getElementById('sentences-container');
+  if (!container) return;
+  sentences.forEach((s, i) => {
+    const card = document.createElement('div');
+    card.className = 'sent-card';
+    card.id = 'sent-' + i;
+    card.innerHTML = `
+      <div class="sent-en">
+        <span class="sent-num">Phrase ${i + 1} / ${sentences.length}</span>
+        ${s.en}
+      </div>
+      <div class="sent-input-wrap">
+        <textarea class="sent-input" id="sent-input-${i}" placeholder="Votre traduction…"></textarea>
+        <div class="sent-actions">
+          <button class="btn btn-main" onclick="revealCorrection(${i})">Voir la correction</button>
+          <span class="sent-status" id="sent-status-${i}"></span>
+        </div>
+      </div>
+      <div class="sent-correction" id="sent-corr-${i}">
+        <span class="sent-corr-label">Traduction de référence</span>
+        <div class="sent-corr-text">${s.fr}</div>
+        <div class="sent-note">${s.note}</div>
+        <div class="sent-validate">
+          <button class="btn-valid btn-valid-yes" onclick="validate(${i}, true)">✓ Ma traduction me convient</button>
+          <button class="btn-valid btn-valid-no"  onclick="validate(${i}, false)">✗ Je retiens la référence</button>
+        </div>
+      </div>
+    `;
+    container.appendChild(card);
+  });
+
+  // Summary block
+  const summary = document.createElement('div');
+  summary.className = 'sent-summary';
+  summary.id = 'sent-summary';
+  summary.innerHTML = `
+    <div class="sent-summary-msg">
+      Bilan : <strong id="summary-score">0</strong> / ${sentences.length} phrases validées.
+    </div>
+    <div style="display:flex;gap:0.6rem;flex-wrap:wrap;margin-top:0.8rem;">
+      <button class="btn btn-main" style="background:white;color:var(--chrome);" onclick="goToCorrection()">Voir la traduction complète &amp; les conseils →</button>
+    </div>
+  `;
+  container.appendChild(summary);
+}
+
+function revealCorrection(i) {
+  const corr = document.getElementById('sent-corr-' + i);
+  corr.classList.add('visible');
+}
+
+function validate(i, ok) {
+  validations[i] = ok;
+  const card = document.getElementById('sent-' + i);
+  const status = document.getElementById('sent-status-' + i);
+  card.className = 'sent-card ' + (ok ? 'validated-yes' : 'validated-no');
+  status.className = 'sent-status ' + (ok ? 'yes' : 'no');
+  status.textContent = ok ? '✓ Ma version retenue' : '✗ Référence retenue';
+
+  // Update summary score
+  const totalValidated = Object.keys(validations).length;
+  const nYes = Object.values(validations).filter(Boolean).length;
+  document.getElementById('summary-score').textContent = nYes + ' personnelle' + (nYes > 1 ? 's' : '') + ', ' + (totalValidated - nYes) + ' référence' + ((totalValidated - nYes) > 1 ? 's' : '');
+  if (totalValidated === sentences.length) {
+    document.getElementById('sent-summary').classList.add('visible');
+  }
+}
+
+// Build on load
+document.addEventListener('DOMContentLoaded', () => { buildSentences(); attachAutosave(); loadData(); });
+
+
+function goToCorrection() {
+  // Build the dynamic co-constructed translation block
+  const container = document.getElementById('dynamic-translation');
+  if (container) {
+    // Group sentences into 2 paragraphs (1-5 and 6-9)
+    const para1 = [0,1,2,3,4];
+    const para2 = [5,6,7,8];
+
+    function buildPara(indices) {
+      return indices.map(i => {
+        const s = sentences[i];
+        const studentTr = (document.getElementById('sent-input-' + i) || {}).value || '';
+        const kept = validations[i]; // true=own, false=ref, undefined=not done
+        const finalTr = (kept === true && studentTr.trim()) ? studentTr.trim() : s.fr;
+        const isOwn = kept === true && studentTr.trim();
+        const badge = kept === true
+          ? '<span style="font-family:\'DM Mono\',monospace;font-size:0.6rem;background:var(--correct-bg);color:var(--correct);padding:0.1rem 0.5rem;border-radius:10px;vertical-align:middle;margin-left:0.4rem;">✓ votre version</span>'
+          : kept === false
+          ? '<span style="font-family:\'DM Mono\',monospace;font-size:0.6rem;background:var(--accent-light);color:var(--accent);padding:0.1rem 0.5rem;border-radius:10px;vertical-align:middle;margin-left:0.4rem;">référence</span>'
+          : '<span style="font-family:\'DM Mono\',monospace;font-size:0.6rem;background:var(--bg);color:var(--ink-soft);padding:0.1rem 0.5rem;border-radius:10px;vertical-align:middle;margin-left:0.4rem;">référence</span>';
+        return finalTr + ' ' + badge;
+      }).join(' ');
+    }
+
+    container.innerHTML =
+      '<p>' + buildPara(para1) + '</p>' +
+      '<p style="margin-top:1rem;">' + buildPara(para2) + '</p>';
+  }
+
+  computeScore();
+  goTab('correction', document.querySelectorAll('.tab')[2]);
+}
+
+
+// ─── QCM COMPRÉHENSION ──────────────────────────────────────
+const compFeedback = {
+  cq1: { ok: 'Correct. The article draws parallels between four countries to argue for a shared colonial pattern — not individual national differences.', nok: 'Not quite. The article emphasises what the four countries have <em>in common</em>, not how they differ.' },
+  cq2: { ok: 'Correct. "Stolen Generations" specifically refers to Indigenous Australian children removed from their families by government policy.', nok: 'Not quite. This term refers specifically to Aboriginal and Torres Strait Islander children in Australia.' },
+  cq3: { ok: 'Correct. Aunty Audrey\u2019s quote encapsulates the survivors\u2019 position: apologies without material redress are hollow.', nok: 'Re-read the quote: "An apology without land, without language, without resources is a hollow gesture."' },
+  cq4: { ok: 'Correct. The article lists te reo immersion schools, Navajo language nests and Kriol literacy programmes as concrete examples.', nok: 'Re-read the paragraph: the programmes listed are about teaching <em>Indigenous</em> languages, not English.' },
+  cq5: { ok: 'Correct. The final chiasmus ("children of the past… / children of the present…") creates a mirror effect linking historical injustice to present-day inequality.', nok: 'Look at the very last two sentences — their symmetrical structure is a literary device called a chiasmus.' }
+};
+let compAnswered = {};
+
+function checkComp(qid, btn, isCorrect) {
+  const card = document.getElementById(qid);
+  card.querySelectorAll('.comp-opt').forEach(b => { b.disabled = true; });
+  btn.classList.add(isCorrect ? 'correct' : 'wrong');
+  if (!isCorrect) {
+    card.querySelectorAll('.comp-opt').forEach(b => {
+      if (b.onclick.toString().includes('true')) b.classList.add('correct');
+    });
+  }
+  const fb = document.getElementById('fb-' + qid);
+  fb.style.display = 'block';
+  fb.className = 'comp-fb ' + (isCorrect ? 'ok' : 'nok');
+  fb.innerHTML = (isCorrect ? '✓ ' : '✗ ') + compFeedback[qid][isCorrect ? 'ok' : 'nok'];
+  compAnswered[qid] = isCorrect;
+  saveData();
+
+  // Show summary after all 5 answered
+  if (Object.keys(compAnswered).length === 5) {
+    const n = Object.values(compAnswered).filter(Boolean).length;
+    const summary = document.getElementById('comp-summary');
+    summary.style.display = 'flex';
+    document.getElementById('comp-score-msg').innerHTML =
+      'Score : <strong>' + n + ' / 5</strong> — ' +
+      (n === 5 ? 'Excellent ! Vous maîtrisez le texte.' :
+       n >= 3 ? 'Bien. Relisez les passages concernés avant de traduire.' :
+       'Relisez l\u2019article attentivement avant de passer aux exercices.');
+  }
+}
+
+// ─── SAUVEGARDE LOCALE ───────────────────────────────────────
+const SAVE_KEY = 'module_indigenous_v1';
+
+function saveData() {
+  try {
+    const data = {
+      comp: compAnswered,
+      validations: validations
+    };
+    // Sentence inputs
+    data.sentInputs = {};
+    for (let i = 0; i < sentences.length; i++) {
+      const el = document.getElementById('sent-input-' + i);
+      if (el) data.sentInputs[i] = el.value;
+    }
+    // Libre inputs (4a, 4b)
+    ['4a','4b'].forEach(id => {
+      const el = document.getElementById('libre-' + id);
+      if (el) data['libre_' + id] = el.value;
+    });
+    // Fill inputs
+    ['2a','2b','2c'].forEach(id => {
+      const el = document.getElementById('fill-' + id);
+      if (el) data['fill_' + id] = el.value;
+    });
+    localStorage.setItem(SAVE_KEY, JSON.stringify(data));
+    showSaveBanner();
+  } catch(e) { /* localStorage non disponible */ }
+}
+
+function loadData() {
+  try {
+    const raw = localStorage.getItem(SAVE_KEY);
+    if (!raw) return;
+    const data = JSON.parse(raw);
+
+    // Restore fill inputs
+    ['2a','2b','2c'].forEach(id => {
+      const el = document.getElementById('fill-' + id);
+      if (el && data['fill_' + id]) el.value = data['fill_' + id];
+    });
+
+    // Restore libre inputs
+    ['4a','4b'].forEach(id => {
+      const el = document.getElementById('libre-' + id);
+      if (el && data['libre_' + id]) el.value = data['libre_' + id];
+    });
+
+    // Restore sentence inputs and validations
+    if (data.sentInputs) {
+      for (const i in data.sentInputs) {
+        const el = document.getElementById('sent-input-' + i);
+        if (el) el.value = data.sentInputs[i];
+      }
+    }
+    if (data.validations) {
+      for (const i in data.validations) {
+        const ok = data.validations[i];
+        validations[parseInt(i)] = ok;
+        const card = document.getElementById('sent-' + i);
+        const status = document.getElementById('sent-status-' + i);
+        if (card && status) {
+          card.className = 'sent-card ' + (ok ? 'validated-yes' : 'validated-no');
+          status.className = 'sent-status ' + (ok ? 'yes' : 'no');
+          status.textContent = ok ? '✓ Ma version retenue' : '✗ Référence retenue';
+          // Reveal correction
+          const corr = document.getElementById('sent-corr-' + i);
+          if (corr) corr.classList.add('visible');
+        }
+      }
+      // Check if summary should show
+      if (Object.keys(data.validations).length === sentences.length) {
+        const nYes = Object.values(data.validations).filter(Boolean).length;
+        const total = Object.keys(data.validations).length;
+        const el = document.getElementById('summary-score');
+        if (el) el.textContent = nYes + ' personnelle' + (nYes > 1 ? 's' : '') + ', ' + (total - nYes) + ' référence' + ((total - nYes) > 1 ? 's' : '');
+        const sumEl = document.getElementById('sent-summary');
+        if (sumEl) sumEl.classList.add('visible');
+      }
+    }
+  } catch(e) { /* ignore */ }
+}
+
+let saveBannerTimer;
+function showSaveBanner() {
+  const b = document.getElementById('save-banner');
+  if (!b) return;
+  b.classList.add('show');
+  clearTimeout(saveBannerTimer);
+  saveBannerTimer = setTimeout(() => b.classList.remove('show'), 2000);
+}
+
+// Attach autosave to all inputs
+function attachAutosave() {
+  document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+    el.addEventListener('input', saveData);
+  });
+}
+
+// ─── ÉTAT ────────────────────────────────────────────────────────
+const done = {};
+const TOTAL = 8; // 3 QCM + 3 lacunes + 2 choix
+
+function markDone(id) {
+  if (!done[id]) { done[id] = true; updateProgress(); }
+}
+
+function updateProgress() {
+  const n = Object.keys(done).length;
+  document.getElementById('pFill').style.width = (n / TOTAL * 100) + '%';
+  document.getElementById('pTxt').textContent = n + ' / ' + TOTAL;
+}
+
+// ─── TABS ────────────────────────────────────────────────────────
+function goTab(name, btn) {
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('panel-' + name).classList.add('active');
+  if (btn) btn.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ─── QCM ────────────────────────────────────────────────────────
+const qcmFeedback = {
+  '1a': {
+    ok: "Bonne réponse ! <strong>Transposition</strong> : le verbe <em>undo</em> (défaire) devient le substantif verbal « réparer le préjudice ». En anglais, la forme verbale est directe ; le français préfère souvent un GN ou un infinitif nominalisé.",
+    wrong: "Incorrect. Observez : en anglais, <em>cannot undo</em> est un groupe verbal. En français, « est impuissant à réparer » utilise un adjectif verbal. C'est un changement de <strong>catégorie grammaticale</strong> — définition exacte de la <strong>transposition</strong>."
+  },
+  '1b': {
+    ok: "Correct ! <strong>Modulation</strong> : la voix passive anglaise (<em>are failed by</em>) devient une expression nominale active en français (« sont les victimes de »). Le point de vue change : on passe de l'action subie à l'état résultant.",
+    wrong: "Non. La clé ici est le <strong>changement de perspective</strong> : la voix passive anglaise → construction nominale active française. Ce n'est pas une transposition (pas de changement de catégorie grammaticale pure), ni une adaptation (pas de réalité culturelle). C'est bien une <strong>modulation</strong>."
+  },
+  '1c': {
+    ok: "Exact ! <strong>Calque</strong> : le terme juridique anglais <em>redress</em> est traduit littéralement par « réparation », son équivalent morphologique et sémantique direct en français. Le terme n'est pas emprunté (il serait conservé en anglais) mais traduit mot à mot.",
+    wrong: "Non. Relisez la distinction : <strong>emprunt</strong> = le mot anglais est gardé tel quel (<em>redress</em> en français). <strong>Calque</strong> = on traduit littéralement la structure. Ici, « réparation » est la traduction directe de <em>redress</em> → c'est un <strong>calque</strong>."
+  }
+};
+
+function checkQCM(id, btn, correct) {
+  const opts = btn.closest('.qcm-options').querySelectorAll('.qcm-option');
+  opts.forEach(o => o.disabled = true);
+  const fb = document.getElementById('fb-' + id);
+  if (correct) {
+    btn.classList.add('correct');
+    fb.className = 'exo-feedback correct-fb';
+    fb.innerHTML = '<span class="fb-label">✓ Correct</span>' + qcmFeedback[id].ok;
+    markDone('qcm-' + id);
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'exo-feedback wrong-fb';
+    fb.innerHTML = '<span class="fb-label">✗ À revoir</span>' + qcmFeedback[id].wrong;
+  }
+  fb.style.display = 'block';
+}
+
+// ─── LACUNES ────────────────────────────────────────────────────
+function normalize(s) {
+  return s.trim().toLowerCase()
+    .normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+    .replace(/['']/g,"'").replace(/\s+/g,' ');
+}
+
+const fillFeedback = {
+  '2a': {
+    ref: "au coup par coup",
+    expl: "<strong>Étoffement</strong> : un seul mot anglais (<em>piecemeal</em>) nécessite une locution de quatre mots en français. Ce procédé est très fréquent en traduction anglais→français, où la langue cible est souvent plus analytique."
+  },
+  '2b': {
+    ref: "Les programmes de revitalisation linguistique",
+    expl: "<strong>Transposition</strong> : en anglais, le nom <em>language</em> est antéposé comme modificateur nominal (<em>language revitalisation</em>). En français, on le postpose sous forme d'adjectif ou de groupe prépositionnel : « revitalisation <em>linguistique</em> »."
+  },
+  '2c': {
+    ref: "Audrey, doyenne de la communauté wiradjuri / Audrey, ancienne wiradjuri",
+    expl: "<strong>Adaptation</strong> : « Aunty » est un titre de respect autochtone australien sans équivalent exact en français. L'<em>Elder</em> désigne un aîné dépositaire de la mémoire culturelle → « doyenne » ou « ancienne ». Le titre doit être expliqué, non conservé tel quel pour le lectorat francophone."
+  }
+};
+
+function checkFill(id, validAnswers) {
+  const input = document.getElementById('fill-' + id);
+  const val = normalize(input.value);
+  const ok = validAnswers.some(a => val.includes(normalize(a)) || normalize(a).includes(val));
+  const fb = document.getElementById('fb-' + id);
+  if (ok) {
+    input.classList.add('correct-fill');
+    fb.className = 'exo-feedback correct-fb';
+    fb.innerHTML = '<span class="fb-label">✓ Bonne réponse</span>' + fillFeedback[id].expl + '<div class="ref-translation">Référence : <em>' + fillFeedback[id].ref + '</em></div>';
+    markDone('fill-' + id);
+  } else {
+    input.classList.add('wrong-fill');
+    fb.className = 'exo-feedback wrong-fb';
+    fb.innerHTML = '<span class="fb-label">✗ À revoir</span>' + fillFeedback[id].expl + '<div class="ref-translation">Référence attendue : <em>' + fillFeedback[id].ref + '</em></div>';
+  }
+  fb.style.display = 'block';
+}
+
+function showIndice(id, txt) {
+  const fb = document.getElementById('fb-' + id);
+  fb.className = 'exo-feedback info-fb';
+  fb.innerHTML = '<span class="fb-label">Indice</span>' + txt;
+  fb.style.display = 'block';
+}
+
+// ─── CHOIX MULTIPLES ────────────────────────────────────────────
+const choiceFeedback = {
+  '3a': {
+    ok: "<strong>Équivalence</strong> réussie ! <em>Hollow gesture</em> est une expression figée anglaise. Son équivalent fonctionnel en français est « geste vide de sens » ou « geste creux ». La simple traduction de <em>hollow</em> = « creux » perd la valeur idiomatique.",
+    wrong: "Non. En traduction par équivalence, on cherche non pas la traduction mot à mot mais l'<strong>expression figée équivalente</strong> en français. « Un geste vide de sens » est l'expression figée qui correspond à <em>hollow gesture</em>."
+  },
+  '3b': {
+    ok: "<strong>Modulation</strong> réussie ! On passe d'un point de vue processuel (<em>growing up</em> = grandir, processus actif) à un point de vue circonstanciel et résultatif (« l'enfance se passe dans »). C'est un <strong>changement de perspective</strong> caractéristique de la modulation.",
+    wrong: "Non. Cherchez le changement de <strong>perspective</strong> : « grandissant » (A) et « grandissent » (C) sont des traductions littérales. « Élevés » (D) inverse la relation actif/passif mais ne change pas vraiment le point de vue. « Dont l'enfance se passe » (B) déplace le focus de l'action vers la durée vécue — c'est la <strong>modulation</strong>."
+  }
+};
+
+function checkChoice(id, btn, correct) {
+  const cards = btn.closest('.choice-grid').querySelectorAll('.choice-card');
+  cards.forEach(c => c.disabled = true);
+  const fb = document.getElementById('fb-' + id);
+  if (correct) {
+    btn.classList.add('correct');
+    fb.className = 'exo-feedback correct-fb';
+    fb.innerHTML = '<span class="fb-label">✓ Bonne réponse</span>' + choiceFeedback[id].ok;
+    markDone('choice-' + id);
+  } else {
+    btn.classList.add('wrong');
+    fb.className = 'exo-feedback wrong-fb';
+    fb.innerHTML = '<span class="fb-label">✗ Pas tout à fait</span>' + choiceFeedback[id].wrong;
+  }
+  fb.style.display = 'block';
+}
+
+// ─── TRADUCTION LIBRE ────────────────────────────────────────────
+const libreRefs = {
+  '4a': {
+    fr: "Pourtant, les survivants et leurs défenseurs sont unanimes : les mots seuls sont impuissants à réparer le préjudice. « Des excuses sans terres, sans langue, sans ressources, c'est un geste vide de sens », a déclaré Audrey, doyenne de la communauté wiradjuri et survivante, lors du Forum de réconciliation de Sydney en 2023.",
+    procedes: "<strong>Procédés identifiables :</strong> transposition (<em>cannot undo</em> → « impuissants à réparer »), équivalence (<em>hollow gesture</em> → « geste vide de sens »), adaptation (<em>Aunty Audrey, Elder</em> → « Audrey, doyenne de la communauté wiradjuri »), étoffement (<em>advocates</em> → « défenseurs de leur cause »)."
+  },
+  '4b': {
+    fr: "Les enfants d'hier ont été volés par une politique. Les enfants d'aujourd'hui sont les victimes de son héritage.",
+    procedes: "<strong>Procédés :</strong> modulation (<em>are failed by</em> → « sont les victimes de » : passif → nominatif actif ; changement de perspective) + transposition (<em>of the past / of the present</em> → « d'hier / d'aujourd'hui » : GN → adverbe). Le chiasme et le parallélisme doivent être maintenus en français pour préserver la force rhétorique."
+  }
+};
+
+function showLibreRef(id) {
+  const val = document.getElementById('libre-' + id).value.trim();
+  const fb = document.getElementById('fb-' + id);
+  fb.style.display = 'block';
+  if (!val) {
+    fb.className = 'exo-feedback info-fb';
+    fb.innerHTML = '<span class="fb-label">Attention</span>Saisissez votre traduction avant de comparer.';
+    return;
+  }
+  fb.className = 'exo-feedback info-fb';
+  fb.innerHTML = '<span class="fb-label">Traduction de référence</span>' +
+    '<div class="ref-translation">' + libreRefs[id].fr + '</div>' +
+    '<div style="margin-top:0.7rem;font-size:0.85rem;line-height:1.6;">' + libreRefs[id].procedes + '</div>';
+  markDone('libre-' + id);
+}
+
+// ─── BILAN ───────────────────────────────────────────────────────
+const procedesData = [
+  { name:'Transposition', color:'var(--c-transposition)', def:'Changement de cat\u00e9gorie grammaticale sans modification du sens.', ex:'<em>cannot undo</em> \u2192 \u00ab\u00a0impuissant \u00e0 r\u00e9parer\u00a0\u00bb' },
+  { name:'Modulation', color:'var(--c-modulation)', def:'Changement de point de vue ou de perspective.', ex:'<em>are failed by</em> \u2192 \u00ab\u00a0sont les victimes de\u00a0\u00bb' },
+  { name:'\u00c9quivalence', color:'var(--c-equivalence)', def:'Remplacement d\'une expression fig\u00e9e par son \u00e9quivalent fonctionnel.', ex:'<em>hollow gesture</em> \u2192 \u00ab\u00a0geste vide de sens\u00a0\u00bb' },
+  { name:'\u00c9toffement', color:'var(--c-calque)', def:'Ajout de mots pour rendre le sens qu\'un seul mot anglais exprime.', ex:'<em>piecemeal</em> \u2192 \u00ab\u00a0au coup par coup\u00a0\u00bb' },
+  { name:'Emprunt / Calque', color:'var(--c-emprunt)', def:'Conservation ou traduction litt\u00e9rale d\'un terme \u00e9tranger.', ex:'<em>redress</em> \u2192 \u00ab\u00a0r\u00e9paration\u00a0\u00bb' },
+  { name:'Adaptation', color:'var(--c-adaptation)', def:'Remplacement d\'une r\u00e9alit\u00e9 culturelle par son \u00e9quivalent dans la culture cible.', ex:'<em>Aunty Audrey, Elder</em> \u2192 \u00ab\u00a0Audrey, doyenne\u00a0\u00bb' }
+];
+
+function computeScore() {
+  const n = Object.keys(done).length;
+  document.getElementById('sNum').textContent = n + '/' + TOTAL;
+  const msgs = [
+    [0, 2, 'Démarrage !', 'Retournez aux exercices pour compléter votre travail.'],
+    [3, 5, 'Bon travail !', 'Continuez — quelques exercices restent à valider.'],
+    [6, 7, 'Très bonne maîtrise !', 'Presque complet. Relisez la correction pour consolider.'],
+    [8, 8, 'Excellent !', 'Tous les exercices sont validés. Bravo pour votre travail sur les procédés de traduction.']
+  ];
+  const m = msgs.find(([a,b]) => n >= a && n <= b);
+  document.getElementById('sMsg').textContent = m[2];
+  document.getElementById('sSub').textContent = m[3];
+
+  const recap = document.getElementById('bilanRecap');
+  recap.innerHTML = '';
+  procedesData.forEach(p => {
+    const c = document.createElement('div');
+    c.className = 'recap-card';
+    c.style.borderTopColor = p.color;
+    c.innerHTML = `<div class="r-title" style="color:${p.color}">${p.name}</div>
+      <div class="r-def">${p.def}</div>
+      <div class="r-ex">${p.ex}</div>`;
+    recap.appendChild(c);
+  });
+}
+</script>
+  <div class="save-banner" id="save-banner">💾 Progression sauvegardée</div>
+  <div id="global-tooltip"></div>
+<script>
+(function(){
+  var tt = document.getElementById('global-tooltip');
+  document.querySelectorAll('.info-tip').forEach(function(el){
+    el.addEventListener('mouseenter', function(e){
+      tt.textContent = el.getAttribute('data-tip');
+      tt.style.opacity = '1';
+      positionTip(e);
+    });
+    el.addEventListener('mousemove', positionTip);
+    el.addEventListener('mouseleave', function(){
+      tt.style.opacity = '0';
+    });
+  });
+  function positionTip(e){
+    var margin = 12;
+    var tw = 260;
+    var x = e.clientX - tw/2;
+    var y = e.clientY - tt.offsetHeight - margin;
+    // keep inside viewport horizontally
+    if(x < margin) x = margin;
+    if(x + tw > window.innerWidth - margin) x = window.innerWidth - tw - margin;
+    // if too close to top, show below
+    if(y < margin) y = e.clientY + margin;
+    tt.style.left = x + 'px';
+    tt.style.top  = y + 'px';
+  }
+})();
+</script>
+</body>
+</html>
